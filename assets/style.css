@@ -317,26 +317,37 @@ footer .site-links a[aria-current] { color: var(--muted); font-weight: 400; }
 @keyframes dot-on { to { background: var(--accent); } }
 @media print { .motion-js .gallery figure { opacity: 1; transform: none; filter: none; } }
 
-/* Portrait (personal page hero): photo at the back, one phone tucked over its lower-left corner.
-   Reuses .hero-phones, so the pointer motion and the print rule still apply. */
-.with-portrait .portrait { position: absolute; right: 0; top: 0; width: 390px; border-radius: 20px; overflow: hidden; background: var(--bg-2); box-shadow: var(--shadow); }
-.with-portrait .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
-.with-portrait .front { left: 0; top: 150px; width: 190px; }
-@media (prefers-reduced-motion: no-preference) {
-  .with-portrait .portrait { animation: rise-portrait 1s cubic-bezier(.16,1,.3,1) .1s both; }
-  .motion .with-portrait .portrait { translate: calc(var(--mx, 0) * -6px) calc(var(--my, 0) * -4px); }
-}
-@keyframes rise-portrait { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+/* Personal page hero (.hero-me): photo beside the whole text block, phones pushed to the right edge.
+   Same width as the header. The photo's background is dimmed in the image itself. */
+.hero-me { grid-template-columns: 1fr clamp(300px, 30vw, 340px); gap: 32px; }
+.hero-me .hero-copy { display: flex; gap: clamp(24px, 2.6vw, 36px); align-items: stretch; }
+.hero-me .hero-text { flex: 1; min-width: 0; }
+.hero-me h1 { font-size: clamp(38px, 4.6vw, 62px); }
+.hero-me .sub { max-width: 40ch; }
+.hero-photo { flex: none; position: relative; width: clamp(180px, 19vw, 230px); border-radius: 16px; overflow: hidden; background: #3a3c44; box-shadow: var(--shadow); }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
+/* Box height = the phones' own height, so centring the row centres them against the text */
+.hero-me .hero-phones { height: 495px; }
+.hero-me .hero-phones .phone { width: 215px; }
+.hero-me .hero-phones .back { right: 0; }
+.hero-me .hero-phones .front { left: auto; right: 128px; }
 @media (max-width: 960px) {
-  .with-portrait .portrait { width: 320px; }
-  .with-portrait .front { top: 110px; width: 160px; }
+  .hero-me { grid-template-columns: 1fr; }
+  .hero-me .hero-phones { height: 480px; }
+  .hero-me .hero-phones .phone { width: 200px; }
+  .hero-me .hero-phones .front { right: 140px; }
 }
 @media (max-width: 640px) {
-  .hero-phones.with-portrait { height: 320px; }
-  .with-portrait .portrait { width: 240px; right: auto; left: 70px; border-radius: 14px; }
-  .with-portrait .front { top: 70px; width: 110px; }
+  .hero-me .hero-copy { flex-direction: column; gap: 24px; }
+  .hero-photo { width: 132px; aspect-ratio: 4 / 5; border-radius: 12px; }
+  .hero-me .hero-phones { height: 350px; }
+  .hero-me .hero-phones .phone { width: 140px; }
+  .hero-me .hero-phones .front { right: 110px; }
 }
 
-/* Team cards (studio page): round photo, or an initial until there is one */
-.avatar { display: block; width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; background: var(--bg-2); border: 1px solid var(--line); }
-.avatar.initial { display: grid; place-items: center; font-size: 28px; font-weight: 600; color: var(--muted); }
+/* Team cards (studio page): 3:4 photo beside the role, name and description; an initial until there is a photo */
+.person-head { display: grid; grid-template-columns: clamp(104px, 12vw, 156px) 1fr; gap: clamp(18px, 2vw, 28px); align-items: start; margin-bottom: 24px; }
+.person-head p:last-child { margin-bottom: 0; }
+.person-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; background: #3a3c44; }
+.person-photo.initial { display: grid; place-items: center; font-size: 48px; font-weight: 600; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); }
+@media (max-width: 480px) { .person-head { grid-template-columns: 1fr; gap: 18px; } .person-photo { width: 120px; } }
