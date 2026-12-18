@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="cs" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přepis Rastu: jednodušší, ne větší · Dávid Michal Bulko</title>
+<meta name="description" content="Případová studie: jak jsem přepsal fitness aplikaci Rast, aby byla jednodušší. Seznam funkcí k vyškrtnutí, pět možností obodovaných podle mých cílů, migrace s jednoduchou cestou zpět a AI agenti, kteří stavěli.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Přepis Rastu: jednodušší, ne větší">
+<meta property="og:description" content="Seznam funkcí k vyškrtnutí, pět obodovaných možností, migrace s jednoduchou cestou zpět a AI agenti, kteří stavěli.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/rast-rewrite/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/rast-rewrite/en/">
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../assets/case.css?v=4">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../">Dávid Michal Bulko</a>
+  <nav aria-label="Hlavní">
+    <a class="hide-sm" href="../../#projekty">Projekty</a>
+    <a href="../../studio/">Studio</a>
+    <a href="../../#kontakt">Kontakt</a>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../#projekty">← Všechny projekty</a>
+    <p class="label">Případová studie · Rast</p>
+    <h1><span class="l1">Přepis Rastu:</span> <span class="l2">jednodušší, ne větší<i>.</i></span></h1>
+    <p class="sub">Rast časem narostl do systému, o který se dva lidé při práci nestihli starat. Postavil jsem ho znovu a menší: nejdřív jsem rozhodl, co vyškrtnout, a teprve pak vybíral technologii. Možnosti jsem obodoval podle vlastních cílů a cestu zpět naplánoval dřív než migraci.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Product owner a architekt</span></li>
+      <li><b>Kdy</b><span>Od listopadu 2026</span></li>
+      <li><b>Technologie</b><span>Kotlin, Spring, MongoDB, Flutter, React</span></li>
+      <li><b>Postaveno</b><span>s Claude Code, kontroluju já</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="V číslech">
+  <div class="wrap"><ul>
+    <li><b>239</b><span>funkcí prošlých jedna po druhé, než vznikl první kód</span></li>
+    <li><b>33</b><span>z nich vyškrtnutých, 51 zjednodušených</span></li>
+    <li><b>74</b><span>sepsaných rozhodnutí, každé s možnostmi a jejich cenou</span></li>
+    <li><b>1 000+</b><span>automatických testů backendu</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> Problém</p>
+    <h2 id="problem-h">Na dva lidi moc pohyblivých částí.</h2>
+    <div class="case-body">
+      <p>Rast je aplikace pro osobní trenéry a jejich klienty, na iOS, Androidu a webu. Postupně k sobě nabrala samostatný přihlašovací server s vlastní databází, frontu zpráv, vyhledávací cluster a hlavní databázi. Každá z těch částí se může zastavit, potřebuje aktualizace a někoho, kdo jí rozumí.</p>
+      <p>Chtěl jsem systém, o který se zvládneme starat, i kdyby některé funkce musely pryč.</p>
+    </div>
+    <div class="parts" aria-label="Části systému před a po">
+      <div>
+        <h3>Před</h3>
+        <ul>
+          <li>Backend <small>Kotlin</small></li>
+          <li class="gone">Přihlašovací server <small>Keycloak</small></li>
+          <li class="gone">Jeho databáze <small>Postgres</small></li>
+          <li class="gone">Fronta zpráv <small>Kafka</small></li>
+          <li>Vyhledávání <small>Elasticsearch</small></li>
+          <li>Hlavní databáze <small>MongoDB</small></li>
+        </ul>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div>
+        <h3>Po</h3>
+        <ul>
+          <li>Backend, přihlášení je jeho součástí <small>Kotlin</small></li>
+          <li>Vyhledávání <small>Elasticsearch</small></li>
+          <li>Hlavní databáze <small>MongoDB</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="stays-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Co zůstane</p>
+    <h2 id="stays-h">Seznam škrtů vznikl dřív než výběr technologie.</h2>
+    <div class="case-body">
+      <p>Sepsal jsem všechno, co produkt dnes dělá: každou operaci API, obrazovku v mobilu, stránku webu i úlohu na pozadí. Každá položka dostala značku a důvod. Ten seznam se stal hranicí projektu. Co v něm nebylo, se nestavělo, a na co nepamatoval, to potřebovalo nejdřív sepsané rozhodnutí.</p>
+    </div>
+    <div class="triage">
+      <div class="triage-bar" role="img" aria-label="239 funkcí: 155 zůstává, 51 zjednodušených, 33 vyškrtnutých">
+        <span class="keep" style="flex:155">155 <i>zůstává</i></span>
+        <span class="simplify" style="flex:51">51 <i>zjednodušit</i></span>
+        <span class="cut" style="flex:33">33 <i>pryč</i></span>
+      </div>
+      <ul class="triage-key">
+        <li><b class="k-keep">Zůstává</b>plány, tréninky, klienti, check-iny</li>
+        <li><b class="k-simplify">Zjednodušené</b>přihlášení, trenérské smlouvy, synchronizace, profil</li>
+        <li><b class="k-cut">Pryč</b>úlohy pro správce, notifikace, fronta zpráv</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="options-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Porovnání možností</p>
+    <h2 id="options-h">Vybral jsem jinou než tu s nejvíc body.</h2>
+    <div class="case-body">
+      <p>Porovnal jsem pět způsobů, jak systém postavit znovu. Sepsal jsem, co opravdu chci: jednoduchý systém, hosting skoro zdarma, aplikaci, která funguje i offline, malou změnu ve Flutter aplikaci a hotovo do února. Každému cíli jsem dal váhu podle toho, jak důrazně jsem ho říkal, a pak obodoval všechny možnosti.</p>
+    </div>
+    <ol class="scores" aria-label="Vážené skóre každé možnosti, z 95 bodů">
+      <li class="best"><span class="opt">TypeScript na Cloudflare<span class="tag">nejvíc bodů</span><small>Workers + SQLite</small></span><span class="bar"><i style="--w:89.5%"></i></span><span class="pts">85</span></li>
+      <li><span class="opt">TypeScript + MongoDB<small>Node</small></span><span class="bar"><i style="--w:75.8%"></i></span><span class="pts">72</span></li>
+      <li class="chosen"><span class="opt">Zjednodušený Kotlin<span class="tag">vybráno</span><small>stávající technologie, osekaná</small></span><span class="bar"><i style="--w:71.6%"></i></span><span class="pts">68</span></li>
+      <li><span class="opt">Supabase<small>Postgres + edge functions</small></span><span class="bar"><i style="--w:68.4%"></i></span><span class="pts">65</span></li>
+      <li><span class="opt">Firebase<small>Firestore + functions</small></span><span class="bar"><i style="--w:63.2%"></i></span><span class="pts">60</span></li>
+    </ol>
+    <p class="scores-note">Vážené skóre z 95 bodů. Všechny možnosti počítají se stejnými škrty.</p>
+    <p class="decision">S Alexem jsme to probrali. Nechtěli jsme velké změny, které by všechno rozbily, a rozhodli jsme se zůstat na serveru, který už máme. Tím se ukázalo, že Kotlin potřebuje jen pár změn, zatímco každá jiná možnost znamenala přepsat celý backend. Bodování mělo smysl i tak: ukázalo, čeho se zůstáním vzdáváme, a že jsme se pro to rozhodli vědomě.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="simpler-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> Co ho zjednodušilo</p>
+    <h2 id="simpler-h">Méně stavů, méně pravidel, méně částí.</h2>
+    <ul class="bento">
+      <li><span class="tag">Přihlášení</span><b>Kód e-mailem</b><span>Přihlášení bez hesla, jednorázovým kódem. Zmizel samostatný přihlašovací server, jeho databáze, hesla i jejich obnova.</span></li>
+      <li><span class="tag">Statistiky</span><b>Počítá je telefon</b><span>Telefon už tréninky má, tak si je spočítá sám. Ze serveru zmizelo šest endpointů.</span></li>
+      <li><span class="tag">Trénování</span><b>Ze sedmi stavů tři</b><span>Trenér přidá klienta jménem a hned mu může plánovat. Když se ten člověk později přihlásí stejným e-mailem, záznam se stane jeho.</span></li>
+      <li><span class="tag">Offline synchronizace</span><b>Pár pevných pravidel</b><span>Každý záznam má jednoho autora. Čas určuje server, ne telefon. Smazané zůstává smazané. Odcvičený trénink vždy vyhraje nad naplánovaným, takže se nikdy neztratí.</span></li>
+    </ul>
+    <p class="decision">Ne každý škrt vydržel. Vyhledávací cluster jsme na začátku odstranili a o pár dní později vrátili. Fulltextové vyhledávání k aplikaci patří a ponechat ho znamenalo méně změn. V záznamu rozhodnutí je tenhle obrat zapsaný stejně jako všechna ostatní rozhodnutí.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="back-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> Cesta zpět</p>
+    <h2 id="back-h">Návrat byl naplánovaný dřív než migrace.</h2>
+    <div class="log" role="img" aria-label="Plán přepnutí ve čtyřech krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · přepnutí</span></div>
+      <ol>
+        <li><b>záznam</b><span>Před stavbou nahrát, jak odpovídá staré API. <em>Každá nová část dokazuje, že se chová stejně.</em></span></li>
+        <li><b>vedle sebe</b><span>Nový backend běží vedle starého, takže verze pro obchody se testují naostro.</span></li>
+        <li><b>kopie</b><span>Migrace mění kopii databáze. <em>Originálu se nikdo nedotkne.</em></span></li>
+        <li><b>návrat</b><span>Znovu spustit starý systém. Žádná obnova ze zálohy. <em class="ok">✓ originál zůstává beze změny</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="built-h">
+  <div class="wrap">
+    <p class="label"><b>06</b> Jak se stavělo</p>
+    <h2 id="built-h">Agenti staví. Já rozhoduju a ověřuju.</h2>
+    <div class="case-body">
+      <p>Většinu kódu napsal Claude Code. Mojí prací bylo rozhodovat, kontrolovat a testovat. Servery a infrastrukturu má na starosti Alex.</p>
+    </div>
+    <div class="log" role="img" aria-label="Jak přepis probíhá, v pěti krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · přepis</span></div>
+      <ol>
+        <li><b>řez</b><span>61 tenkých řezů. Minimální verze běžela od začátku do konce brzy, každý další řez přidává jednu funkci do běžícího systému. <em>50 hotových.</em></span></li>
+        <li><b>kontroly</b><span>Každý řez má seznam kontrol a kdo je dělá: agent, nebo já. <em>Každý večer něco testuju.</em></span></li>
+        <li><b>rozhodnutí</b><span>Každá otevřená otázka dostane kartu s možnostmi, přínosy a nevýhodami. <em>Odpověděl jsem na 74.</em></span></li>
+        <li><b>review</b><span>Změny před sloučením kontroluje druhý AI model.</span></li>
+        <li><b>testy</b><span>Přes 1 000 automatických testů backendu.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="label"><b>07</b> Kde to je teď</p>
+    <h2 id="now-h">V testování, přepnutí přijde.</h2>
+    <div class="case-body">
+      <p>Rast 2.0 je v TestFlightu a v testování na Google Play. Nový backend běží vedle starého. Přepnutí přijde spolu s přepracovanou mobilní aplikací.</p>
+      <p class="muted">Co projekt ukazuje o tom, jak pracuju:</p>
+    </div>
+    <ul class="shows">
+      <li>Nejdřív sepsat, co vyškrtnout, a až pak vybírat technologii.</li>
+      <li>Bodovat možnosti podle vyslovených cílů a umět říct, proč jsem nevzal tu s nejvíc body.</li>
+      <li>Naplánovat cestu zpět dřív než migraci.</li>
+      <li>Stavět nechávám AI agenty. Rozhodnutí, testy a rozsah zůstávají u mě.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=P%C5%99%C3%ADpadov%C3%A1%20studie%20Rast">Napište mi <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../#projekty">Všechny projekty</a>
+      <a class="button ghost" href="https://rast.health">rast.health ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../">Dávid Michal Bulko</a> · <a href="../../studio/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · IČO 30227259</p>
+    <p>Uralská 689/7, 160 00 Praha 6</p>
+    <p>Podnikatel zapsaný v živnostenském rejstříku.</p>
+  </div>
+</footer>
+
+</body>
+</html>

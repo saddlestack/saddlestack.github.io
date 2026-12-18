@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rewriting Rast: simpler, not bigger · Dávid Michal Bulko</title>
+<meta name="description" content="Case study: how I rewrote the Rast fitness app to make it simpler. A feature-by-feature cut list, five options scored against my goals, a migration with an easy way back, and AI agents doing the building.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rewriting Rast: simpler, not bigger">
+<meta property="og:description" content="A feature-by-feature cut list, five options scored, a migration with an easy way back, and AI agents doing the building.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/rast-rewrite/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/rast-rewrite/en/">
+<link rel="preload" href="../../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../../assets/case.css?v=4">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../../en/">Dávid Michal Bulko</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="../../../en/#projects">Projects</a>
+    <a href="../../../studio/en/">Studio</a>
+    <a href="../../../en/#contact">Contact</a>
+    <a href="../" hreflang="cs" lang="cs">CZ</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../../en/#projects">← All projects</a>
+    <p class="label">Case study · Rast</p>
+    <h1><span class="l1">Rewriting Rast:</span> <span class="l2">simpler, not bigger<i>.</i></span></h1>
+    <p class="sub">Rast had grown into more system than two part-time people could look after. I rebuilt it smaller: I decided what to cut before choosing any technology, scored the options against my own goals, and planned the way back before the migration.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Product owner and architect</span></li>
+      <li><b>When</b><span>Since November 2026</span></li>
+      <li><b>Stack</b><span>Kotlin, Spring, MongoDB, Flutter, React</span></li>
+      <li><b>Built with</b><span>Claude Code, reviewed by me</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="In numbers">
+  <div class="wrap"><ul>
+    <li><b>239</b><span>features reviewed one by one before any code</span></li>
+    <li><b>33</b><span>of them cut, 51 simplified</span></li>
+    <li><b>74</b><span>written decisions, each with options and trade-offs</span></li>
+    <li><b>1,000+</b><span>automated backend tests</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> The problem</p>
+    <h2 id="problem-h">Too many moving parts for two people.</h2>
+    <div class="case-body">
+      <p>Rast is an app for personal trainers and their clients, on iOS, Android and the web. Over time it had collected a separate login server with its own database, a message queue, a search cluster and the main database. Each one is a thing that can stop, needs updates and needs someone who understands it.</p>
+      <p>I wanted a system we could afford to look after, even if some features had to go.</p>
+    </div>
+    <div class="parts" aria-label="Parts of the system before and after">
+      <div>
+        <h3>Before</h3>
+        <ul>
+          <li>Backend <small>Kotlin</small></li>
+          <li class="gone">Login server <small>Keycloak</small></li>
+          <li class="gone">Its database <small>Postgres</small></li>
+          <li class="gone">Message queue <small>Kafka</small></li>
+          <li>Search <small>Elasticsearch</small></li>
+          <li>Main database <small>MongoDB</small></li>
+        </ul>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div>
+        <h3>After</h3>
+        <ul>
+          <li>Backend, with sign-in built in <small>Kotlin</small></li>
+          <li>Search <small>Elasticsearch</small></li>
+          <li>Main database <small>MongoDB</small></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="stays-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Decide what stays</p>
+    <h2 id="stays-h">The cut list came before the technology.</h2>
+    <div class="case-body">
+      <p>I listed everything the product does today: every API operation, mobile screen, web route and background job. Each got a mark and a reason. That list became the boundary of the project. Anything not on it would not be built, and anything it didn't cover needed a written decision first.</p>
+    </div>
+    <div class="triage">
+      <div class="triage-bar" role="img" aria-label="239 features: 155 kept, 51 simplified, 33 cut">
+        <span class="keep" style="flex:155">155 <i>keep</i></span>
+        <span class="simplify" style="flex:51">51 <i>simplify</i></span>
+        <span class="cut" style="flex:33">33 <i>cut</i></span>
+      </div>
+      <ul class="triage-key">
+        <li><b class="k-keep">Kept</b>plans, workouts, clients, check-ins</li>
+        <li><b class="k-simplify">Simplified</b>sign-in, coaching contracts, sync, the profile</li>
+        <li><b class="k-cut">Cut</b>admin jobs, notifications, the message queue</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="options-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Compare the options</p>
+    <h2 id="options-h">The top score is not the one I picked.</h2>
+    <div class="case-body">
+      <p>I compared five ways to rebuild it. I wrote down what I actually wanted: a simple system, near-zero hosting cost, an app that works offline, a small change to the Flutter app, done before February. I weighted each goal by how strongly I had said it, then scored every option.</p>
+    </div>
+    <ol class="scores" aria-label="Weighted score of each option, out of 95">
+      <li class="best"><span class="opt">TypeScript on Cloudflare<span class="tag">top score</span><small>Workers + SQLite</small></span><span class="bar"><i style="--w:89.5%"></i></span><span class="pts">85</span></li>
+      <li><span class="opt">TypeScript + MongoDB<small>Node</small></span><span class="bar"><i style="--w:75.8%"></i></span><span class="pts">72</span></li>
+      <li class="chosen"><span class="opt">Simplified Kotlin<span class="tag">chosen</span><small>the existing stack, cut down</small></span><span class="bar"><i style="--w:71.6%"></i></span><span class="pts">68</span></li>
+      <li><span class="opt">Supabase<small>Postgres + edge functions</small></span><span class="bar"><i style="--w:68.4%"></i></span><span class="pts">65</span></li>
+      <li><span class="opt">Firebase<small>Firestore + functions</small></span><span class="bar"><i style="--w:63.2%"></i></span><span class="pts">60</span></li>
+    </ol>
+    <p class="scores-note">Weighted score out of 95. Every option includes the same cuts.</p>
+    <p class="decision">Alex and I talked it through. We didn't want big breaking changes, and we decided to stay on the server we already had. With that settled, Kotlin needed only a few changes, while every other option meant porting the whole backend. The scoring was still worth doing: it showed what we gave up by staying, and that we chose it on purpose.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="simpler-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> What made it simpler</p>
+    <h2 id="simpler-h">Fewer states, fewer rules, fewer parts.</h2>
+    <ul class="bento">
+      <li><span class="tag">Sign-in</span><b>A code by email</b><span>Passwordless sign-in with a one-time code. The separate login server, its database, passwords and the reset flow all went.</span></li>
+      <li><span class="tag">Statistics</span><b>Computed on the phone</b><span>The phone already holds the workouts, so it does the maths. Six server endpoints went away.</span></li>
+      <li><span class="tag">Coaching</span><b>Seven states down to three</b><span>A coach adds a client by name and starts planning straight away. If that person later signs in with the same email, the record becomes theirs.</span></li>
+      <li><span class="tag">Offline sync</span><b>A few fixed rules</b><span>One writer per record. The server sets the time, not the phone. Deleted stays deleted. A finished workout always beats a scheduled one, so it is never lost.</span></li>
+    </ul>
+    <p class="decision">Not every cut held. The search cluster was removed early in the build, and a few days later we put it back. Full-text search is part of how the app feels, and keeping it meant fewer changes. The decision log records that reversal like every other decision.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="back-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> A way back</p>
+    <h2 id="back-h">The rollback was planned before the migration.</h2>
+    <div class="log" role="img" aria-label="Cutover plan in four steps">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · cutover</span></div>
+      <ol>
+        <li><b>record</b><span>Before building, record how the old API answers. <em>Every new part proves it behaves the same.</em></span></li>
+        <li><b>side by side</b><span>The new backend runs next to the old one, so the store builds are tested for real.</span></li>
+        <li><b>copy</b><span>The migration changes a copy of the database. <em>The original is never touched.</em></span></li>
+        <li><b>rollback</b><span>Start the old system again. No restore step. <em class="ok">✓ original kept as is</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="built-h">
+  <div class="wrap">
+    <p class="label"><b>06</b> How it was built</p>
+    <h2 id="built-h">Agents build. I decide and check.</h2>
+    <div class="case-body">
+      <p>Claude Code wrote most of the code. My job was to decide, to review and to test. Alex runs the servers and the infrastructure.</p>
+    </div>
+    <div class="log" role="img" aria-label="How the rewrite is run, in five steps">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · rewrite</span></div>
+      <ol>
+        <li><b>slice</b><span>61 thin slices. A minimal version ran end to end early; every slice after adds one feature to a running system. <em>50 done.</em></span></li>
+        <li><b>checks</b><span>Every slice lists its checks and who runs them: the agent or me. <em>I test something every evening.</em></span></li>
+        <li><b>decide</b><span>Every open question becomes a card with options, benefits and drawbacks. <em>I answered 74.</em></span></li>
+        <li><b>review</b><span>Changes are reviewed by a second AI model before they merge.</span></li>
+        <li><b>tests</b><span>Over 1,000 automated backend tests.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="label"><b>07</b> Where it stands</p>
+    <h2 id="now-h">In testing, switch to come.</h2>
+    <div class="case-body">
+      <p>Rast 2.0 is in TestFlight and Google Play testing. The new backend runs alongside the old one. The switch comes together with the redesigned mobile app.</p>
+      <p class="muted">What this project shows about how I work:</p>
+    </div>
+    <ul class="shows">
+      <li>Writing down what to cut before choosing a stack.</li>
+      <li>Scoring options against stated goals, and saying why I didn't take the top score.</li>
+      <li>Planning the rollback before the migration.</li>
+      <li>AI agents do the building. The decisions, the tests and the scope stay with me.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Rast%20case%20study">Email me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../../en/#projects">All projects</a>
+      <a class="button ghost" href="https://rast.health">rast.health ↗</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../../en/">Dávid Michal Bulko</a> · <a href="../../../studio/en/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · Company ID (IČO) 30227259</p>
+    <p>Uralská 689/7, 160 00 Prague 6, Czech Republic</p>
+    <p>Registered sole trader in the Czech Republic.</p>
+  </div>
+</footer>
+
+</body>
+</html>
