@@ -256,7 +256,7 @@ footer .site-links a[aria-current] { color: var(--muted); font-weight: 400; }
 
 /* Motion, round 2 (Dávid, 2026-12-05: "bring it to the next level").
    A few moments with a job, not a fade on every block: the hero words come into focus,
-   the hero phones follow the pointer, the numbers count up, the screenshots drive in from both sides,
+   the hero phones follow the pointer,
    the career line fills as you read, the four steps fill in order, and pages cross-fade
    when you switch page or language. motion.js adds the classes; all of it is off under reduced motion. */
 :root { --ease-out: cubic-bezier(.16,1,.3,1); --ease-io: cubic-bezier(.65,0,.35,1); }
@@ -275,20 +275,7 @@ footer .site-links a[aria-current] { color: var(--muted); font-weight: 400; }
   .hero-phones .front { translate: calc(var(--mx, 0) * 14px) calc(var(--my, 0) * 10px); rotate: calc(var(--mx, 0) * 1.2deg); }
   .hero-phones .back { translate: calc(var(--mx, 0) * -8px) calc(var(--my, 0) * -6px); }
 
-  /* 3. Screenshots drive in from both sides and meet in the middle, like two cars braking:
-     fast in with a forward lean, a small overshoot, then they settle. The inner two arrive first.
-     At 960 px and less the gallery scrolls sideways, so all four drive in from the right. */
-  .motion-js .gallery figure { --dir: 1; opacity: 0; }
-  .motion-js .gallery figure:nth-child(n+3) { --dir: -1; }
-  .motion-js .gallery.in figure { animation: drive-in 1.15s both; }
-  .motion-js .gallery.in figure:nth-child(1), .motion-js .gallery.in figure:nth-child(4) { animation-delay: .14s; }
-  @media (max-width: 960px) {
-    .motion-js .gallery figure:nth-child(n) { --dir: -1; }
-    .motion-js .gallery.in figure:nth-child(1) { animation-delay: 0s; }
-    .motion-js .gallery.in figure:nth-child(2) { animation-delay: .1s; }
-    .motion-js .gallery.in figure:nth-child(3) { animation-delay: .2s; }
-    .motion-js .gallery.in figure:nth-child(4) { animation-delay: .3s; }
-  }
+  /* 3. Screenshots are visible straight away (2026-12-17: the drive-in left a blank gap while it ran). */
 
   /* 4. The four steps fill with crimson in order */
   .motion-js .steps li { position: relative; }
@@ -307,15 +294,8 @@ footer .site-links a[aria-current] { color: var(--muted); font-weight: 400; }
 }
 @keyframes word { from { opacity: 0; transform: translateY(.3em); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes show-late { to { visibility: visible; } }
-@keyframes drive-in {
-  0% { opacity: 1; transform: translateX(calc(var(--dir) * -105vw)); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  62% { transform: translateX(calc(var(--dir) * 14px)); animation-timing-function: cubic-bezier(.4,0,.2,1); }
-  82% { transform: translateX(calc(var(--dir) * -4px)); }
-  100% { opacity: 1; transform: none; }
-}
 @keyframes fill-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes dot-on { to { background: var(--accent); } }
-@media print { .motion-js .gallery figure { opacity: 1; transform: none; filter: none; } }
 
 /* Personal page hero (.hero-me): photo beside the whole text block, phones pushed to the right edge.
    Same width as the header. The photo's background is dimmed in the image itself. */

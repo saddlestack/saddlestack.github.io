@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="cs">
+<html lang="cs" class="me">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,9 +14,11 @@
 <link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/">
 <link rel="alternate" hreflang="en" href="https://saddlestack.github.io/en/">
 <link rel="preload" href="assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
+<link rel="stylesheet" href="assets/me.css?v=2">
+<meta name="theme-color" content="#0b0c0f">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
-<script src="assets/motion.js?v=4" defer></script>
+<script src="assets/motion.js?v=5" defer></script>
 </head>
 <body>
 
@@ -24,8 +26,8 @@
   <a class="name" href="./">Dávid Michal Bulko</a>
   <nav aria-label="Hlavní">
     <a class="hide-sm" href="#projekty">Projekty</a>
+    <a class="hide-sm" href="#stavim">Jak stavím</a>
     <a class="hide-sm" href="#praxe">Praxe</a>
-    <a class="hide-sm" href="#jak">Jak pracuju</a>
     <a href="studio/">Studio</a>
     <a href="#kontakt">Kontakt</a>
     <a href="en/" hreflang="en" lang="en">EN</a>
@@ -34,17 +36,17 @@
 
 <main>
 
-<div class="wrap hero hero-me">
+<div class="wrap hero hero-ed">
   <div class="hero-copy">
-    <div class="hero-photo"><img src="img/david.jpg" width="600" height="900" alt="Dávid Michal Bulko" fetchpriority="high"></div>
-    <div class="hero-text">
-      <p class="label">Solution architekt · Praha</p>
-      <h1>Ahoj, jsem Dávid.</h1>
-      <p class="sub">Osm let v IT, většinou v bankách. Z nejasných zadání dělám řešení, která se dají postavit. S Alexem stavím aplikace a weby ve <a href="studio/">studiu Rast</a>.</p>
-      <div class="actions">
-        <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Ahoj%20D%C3%A1vide">Napište mi <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="button ghost" href="#projekty">Co jsem postavil</a>
-      </div>
+    <p class="label">Solution architekt a vývojář · Praha</p>
+    <h1 class="split"><span class="l1">Z nejasného zadání</span> <span class="l2">hotová aplikace<i>.</i></span></h1>
+    <div class="hero-intro">
+      <div class="hero-photo"><img src="img/david.jpg" width="600" height="900" alt="Dávid Michal Bulko" fetchpriority="high"></div>
+      <p class="sub">Ahoj, jsem Dávid. Osm let v IT, většinou v bankách. Z nejasných zadání dělám specifikace, podle kterých se dá stavět, pak stavím s AI agenty a ověřuju, že to funguje. S Alexem stavím aplikace a weby ve <a href="studio/">studiu Rast</a>.</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Ahoj%20D%C3%A1vide">Napište mi <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="#projekty">Co jsem postavil</a>
     </div>
   </div>
   <div class="hero-phones" aria-hidden="true">
@@ -66,16 +68,16 @@
 
 <section class="numbers" aria-label="V číslech">
   <div class="wrap"><ul>
-    <li><b>11 lidí</b><span>v týmu analytiků a architektů, který vedu</span></li>
+    <li><b>11</b><span>lidí v týmu analytiků a architektů, který vedu</span></li>
     <li><b>30+</b><span>bankovních procesů, které jsem zanalyzoval</span></li>
-    <li><b>10 až 15</b><span>procesů z mé analýzy, které šly do produkce</span></li>
+    <li><b>10–15</b><span>procesů z mé analýzy, které šly do produkce</span></li>
     <li><b>2022</b><span>od té doby stavím vlastní aplikaci RAST</span></li>
   </ul></div>
 </section>
 
 <section id="projekty" class="projects" aria-labelledby="projekty-h">
   <div class="wrap">
-    <p class="label">Projekty</p>
+    <p class="label"><b>01</b> Projekty</p>
     <h2 id="projekty-h">Co jsem postavil</h2>
 
     <article class="rast-head">
@@ -83,7 +85,7 @@
         <p class="meta">od 2022 · iOS a web · Flutter, React</p>
         <h3>RAST</h3>
         <p>Aplikace pro osobní trenéry. Trenér v ní plánuje tréninky, vede klienty a sleduje jejich pokrok. Klient má plán v telefonu a zapisuje, co odcvičil. Je na App Store, zatím v betě.</p>
-        <p class="who">Já: produkt, UX, architektura klientských aplikací, webová aplikace a vydávání do App Store. Alex: backend a infrastruktura.</p>
+        <p class="who">Já: produkt, UX, architektura klientských aplikací, webová aplikace a vydávání do App Store. Alex: backend a infrastruktura. Nápad sahá k mé diplomové práci (2021 až 2022).</p>
       </div>
       <div>
         <p class="decision">Web a mobilní aplikace počítají podle stejných pravidel, každá ve svém programovacím jazyce. Aby se nerozešly, skript při každé změně ověří, že pravidlo sedí na obou platformách, a vede seznam míst, kde se zatím liší. Trenér proto vidí na webu i v telefonu stejná čísla.</p>
@@ -102,25 +104,46 @@
       <figure><div class="phone"><img src="img/rast/progress.jpg" width="600" height="1300" loading="lazy" alt="RAST: graf odhadovaného maxima u dřepu v čase"></div><figcaption>Pokrok klienta</figcaption></figure>
     </div>
 
-    <div class="more">
-      <article class="card">
+    <article class="feature">
+      <img class="cover" src="img/pbcw-cover.svg" width="1200" height="560" loading="lazy" alt="Ilustrace: noční cesta z Prahy do Brna se sklenkou koktejlu po cestě">
+      <div class="body">
         <p class="meta">2026 až 2027 · iOS a Android · zakázka</p>
         <h3>Prague &amp; Brno Cocktail Week</h3>
         <p>Aplikace pro návštěvníky koktejlového festivalu v Praze a Brně, spouští se v únoru 2027.</p>
+        <p class="soon">Ukázky obrazovek po spuštění.</p>
         <div class="links"><a href="https://praguecocktailweek.cz">praguecocktailweek.cz ↗</a></div>
-      </article>
-      <article class="card">
-        <p class="meta">2021 až 2022 · diplomová práce, ČVUT</p>
-        <h3>FitWolfe</h3>
-        <p>Webová aplikace pro trenéry a mobilní aplikace pro jejich klienty. Psal jsem ji celou ručně, ještě bez AI. K tématu jsem se pak vrátil v RASTu.</p>
-        <div class="links"><a href="https://github.com/saddlestack/fitwolfe">GitHub ↗</a></div>
-      </article>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="stavim" class="build-sec" aria-labelledby="stavim-h">
+  <div class="wrap build">
+    <div>
+      <p class="label"><b>02</b> Jak stavím</p>
+      <h2 id="stavim-h">Kód píše AI. Rozhoduju já.</h2>
+      <p class="lede">AI nástroje používám v celém procesu: při analýze, návrhu, psaní kódu i testech. Já držím architekturu, rozhoduju a ověřuju výsledek. Než vám řeknu, že je něco hotové, vyzkouším to. Když to vyzkoušet nejde, řeknu vám to rovnou.</p>
+      <p class="lede">Rád to předávám dál: zaučil jsem 10 až 15 nových kolegů a napsal zaučovací materiály pro svůj tým.</p>
+      <ul class="stack" aria-label="Nástroje">
+        <li>Claude Code</li><li>Flutter</li><li>React</li><li>iOS · App Store</li>
+      </ul>
+    </div>
+    <div class="log" role="img" aria-label="Jak v RASTu vzniká nová funkce, v pěti krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · jak funkce dojde k lidem</span></div>
+      <ol>
+        <li><b>spec</b><span>Sepíšu, co má funkce dělat, aby ji agent mohl postavit. <em>Nebo ji sepíšu z vašeho zadání.</em></span></li>
+        <li><b>build</b><span>Kód napíše AI agent. <em>Každou změnu kontroluju.</em></span></li>
+        <li><b>parity</b><span>Skript ověří, že web i mobil počítají podle stejných pravidel.</span></li>
+        <li><b>ui-check</b><span>Skript otevře každou změněnou obrazovku ve skutečném prohlížeči.</span></li>
+        <li><b>release</b><span>Verzi pro iOS vydám do App Store. <em class="ok">✓ běží v betě</em></span></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section id="sluzby" aria-labelledby="sluzby-h">
   <div class="wrap">
+    <p class="label"><b>03</b> Služby</p>
     <h2 id="sluzby-h">S čím vám pomůžu</h2>
     <p class="lede">Přijdu tam, kde mě váš tým potřebuje: před stavbou, při ní, nebo když se projekt zasekl.</p>
     <ul class="bento">
@@ -143,6 +166,7 @@
 
 <section id="praxe" aria-labelledby="praxe-h">
   <div class="wrap">
+    <p class="label"><b>04</b> Praxe</p>
     <h2 id="praxe-h">Kde jsem pracoval</h2>
     <p class="lede">Začínal jsem jako tester a vývojář. Pak jsem přešel k analýze a architektuře a dnes vedu tým.</p>
     <ul class="timeline">
@@ -198,25 +222,18 @@
   </div>
 </section>
 
-<section id="jak" class="how" aria-labelledby="jak-h">
-  <div class="wrap">
-    <p class="label">Jak pracuju</p>
-    <h2 id="jak-h">AI pomáhá v každé fázi. Rozhoduju já.</h2>
-    <p class="lede">AI nástroje používám v celém procesu: při analýze, návrhu, psaní kódu i testech. Já držím architekturu, rozhoduju a ověřuju výsledek. U RASTu kontroluje každou změnu obrazovky skript v prohlížeči. Než vám řeknu, že je něco hotové, vyzkouším to. Když to vyzkoušet nejde, řeknu vám to rovnou.</p>
-    <ol class="steps">
-      <li>Krátký hovor o projektu a o tom, kde mě potřebujete. Ten je zdarma.</li>
-      <li>Domluvíme rozsah, počet hodin týdně a sazbu.</li>
-      <li>Pracuju s vaším týmem a ve vašich nástrojích, na dálku nebo v Praze.</li>
-      <li>Fakturuju na IČO, takže neřešíte pracovní smlouvu.</li>
-    </ol>
-  </div>
-</section>
-
 <section id="kontakt" class="contact" aria-labelledby="kontakt-h">
   <div class="wrap">
     <div class="contact-box">
+      <p class="label"><b>05</b> Spolupráce</p>
       <h2 id="kontakt-h">Napište mi, co řešíte</h2>
       <p>Napište na dmbulko@gmail.com pár vět o projektu a o tom, s čím potřebujete pomoct. Odpovím do dvou pracovních dnů.</p>
+      <ol class="steps">
+        <li>Krátký hovor o projektu a o tom, kde mě potřebujete. Ten je zdarma.</li>
+        <li>Domluvíme rozsah, počet hodin týdně a sazbu.</li>
+        <li>Pracuju s vaším týmem a ve vašich nástrojích, na dálku nebo v Praze.</li>
+        <li>Fakturuju na IČO, takže neřešíte pracovní smlouvu.</li>
+      </ol>
       <div class="actions">
         <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Popt%C3%A1vka%20z%20webu">Napište mi <span class="arrow" aria-hidden="true">→</span></a>
         <a class="button ghost" href="https://github.com/saddlestack">GitHub</a>

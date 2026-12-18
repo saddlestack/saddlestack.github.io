@@ -7,8 +7,9 @@
   root.classList.add('motion-js');
 
   // 1. Hero headline: the words come into focus one after another.
+  // A headline marked .split is already laid out in the HTML (personal page): leave it.
   const h1 = document.querySelector('.hero h1');
-  if (h1) {
+  if (h1 && !h1.classList.contains('split')) {
     const text = h1.textContent.trim();
     const words = text.split(/\s+/);
     h1.setAttribute('aria-label', text);
@@ -48,37 +49,14 @@
     hero.addEventListener('pointerleave', () => { tx = 0; ty = 0; start(); });
   }
 
-  // 3. Numbers count up once they are on screen. Years stay as they are.
-  const counters = [...document.querySelectorAll('.numbers b')];
-  const isYear = (n) => Number(n) >= 1900;
-  counters.forEach((b) => {
-    b.dataset.final = b.textContent;
-    b.setAttribute('aria-label', b.textContent);
-    b.textContent = b.textContent.replace(/\d+/g, (n) => (isYear(n) ? n : '0'));
-  });
-  const countUp = (b, delay) => {
-    const final = b.dataset.final;
-    const duration = 1200;
-    let t0 = 0;
-    const step = (now) => {
-      if (!t0) t0 = now + delay;
-      const p = Math.max(0, Math.min(1, (now - t0) / duration));
-      const eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
-      b.textContent = final.replace(/\d+/g, (n) => (isYear(n) ? n : String(Math.round(Number(n) * eased))));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
+  // 3. Numbers stay as written (2026-12-17: a count-up showed "0+" to anyone scrolling fast).
 
   // 4. Mark blocks as "in" when they reach the screen: the CSS does the rest.
-  const watched = document.querySelectorAll('.gallery, .steps, .numbers');
+  const watched = document.querySelectorAll('.steps');
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add('in');
-      if (entry.target.classList.contains('numbers')) {
-        counters.forEach((b, i) => countUp(b, i * 100));
-      }
       io.unobserve(entry.target);
     });
   }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });

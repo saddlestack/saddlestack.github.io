@@ -1,0 +1,171 @@
+/* Personal page only (html.me): dark first, bold editorial.
+   Dávid, 2026-12-17: "bold editorial", "dark first", be remembered, read as a builder.
+   Loaded after style.css; the studio pages don't load it and keep their look. */
+
+html.me {
+  --bg: #0b0c0f;
+  --bg-2: #101115;
+  --surface: #15161b;
+  --ink: #f1f1f4;
+  --muted: #a1a4ae;
+  --dim: #5d606b;
+  --line: #24262d;
+  --accent: #f0586c;
+  --accent-fill: #c41f40;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(240, 88, 108, 0.08);
+  --frame: #2a2c33;
+  --shadow: 0 50px 90px -30px rgba(0, 0, 0, 0.9);
+  color-scheme: dark;
+}
+
+/* Fine film grain over the whole page: texture, not a glow. Ignores the pointer. */
+html.me body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html.me h2 { font-size: clamp(38px, 5.4vw, 76px); line-height: 1; letter-spacing: -0.04em; max-width: 16ch; margin-bottom: 24px; }
+html.me section { border-top: 1px solid var(--line); }
+html.me .projects { background: var(--bg); }
+
+/* Section index: "01 / Projects" in mono above each big heading */
+html.me .label { color: var(--muted); display: flex; gap: 14px; align-items: baseline; }
+html.me .label b { color: var(--accent); font-weight: 400; }
+
+/* ---------- Hero ---------- */
+.hero-ed { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: center; padding-top: clamp(40px, 7vh, 88px); padding-bottom: clamp(64px, 10vh, 120px); min-height: min(820px, calc(100dvh - 72px)); }
+.hero-ed .hero-copy { position: relative; z-index: 2; }
+.hero-ed .label { margin-bottom: 28px; }
+.hero-ed h1 { font-size: clamp(46px, 6.6vw, 104px); line-height: .94; letter-spacing: -0.05em; margin: 0 0 40px; text-wrap: initial; }
+.hero-ed h1 .l1, .hero-ed h1 .l2 { display: block; white-space: nowrap; }
+.hero-ed h1 .l1 { color: var(--dim); }
+.hero-ed h1 .l2 { color: var(--ink); }
+.hero-ed h1 .l2 i { font-style: normal; color: var(--accent); }
+
+.hero-intro { display: flex; gap: 22px; align-items: center; margin-bottom: 36px; max-width: 640px; }
+.hero-ed .hero-photo { width: 112px; aspect-ratio: 4 / 5; border-radius: 14px; flex: none; }
+.hero-ed .sub { margin: 0; font-size: 18px; max-width: 46ch; }
+
+/* Two big phones that run off the right edge of the page */
+.hero-ed .hero-phones { height: 640px; margin-right: -180px; }
+.hero-ed .hero-phones .phone { width: 270px; }
+.hero-ed .hero-phones .front { left: 0; right: auto; top: 30px; }
+.hero-ed .hero-phones .back { left: 190px; right: auto; top: -10px; }
+
+/* ---------- Employers band ---------- */
+html.me .clients { padding: 44px 0; background: var(--bg-2); }
+html.me .clients li { font-size: clamp(26px, 3vw, 40px); letter-spacing: -0.03em; color: var(--ink); }
+html.me .clients p { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .04em; }
+
+/* ---------- Numbers: static, set in big type with hairlines ---------- */
+html.me .numbers { padding: 0; }
+html.me .numbers ul { gap: 0; }
+html.me .numbers li { padding: 48px 28px 52px; border-left: 1px solid var(--line); }
+html.me .numbers li:first-child { border-left: 0; padding-left: 0; }
+html.me .numbers b { font-size: clamp(52px, 6.4vw, 92px); color: var(--ink); letter-spacing: -0.05em; white-space: nowrap; }
+html.me .numbers li:first-child b { color: var(--accent); }
+
+/* ---------- Projects ---------- */
+html.me .rast-head h3 { font-size: clamp(72px, 13vw, 190px); letter-spacing: -0.06em; line-height: .82; margin: 0 0 28px; }
+html.me .rast-head { align-items: start; grid-template-columns: 1.1fr 1fr; }
+html.me .decision { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 var(--r) var(--r) 0; padding: 20px 22px; }
+html.me .gallery { gap: 24px; }
+html.me .gallery figcaption { font-family: var(--mono); font-size: 13px; }
+
+.feature { margin-top: 120px; display: grid; grid-template-columns: 1.55fr 1fr; gap: 0; background: #080c0d; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.feature .cover { display: block; width: 100%; height: 100%; object-fit: contain; align-self: center; }
+.feature .body { padding: clamp(28px, 3.4vw, 48px); display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); }
+.feature h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.035em; line-height: 1.05; margin-bottom: 14px; }
+.feature p { margin: 0 0 12px; }
+.feature .soon { font-family: var(--mono); font-size: 13px; color: #4be2d6; }
+.feature .links a { text-decoration-color: #feb700; }
+.feature .links a:hover { color: #feb700; }
+
+/* ---------- How I build ---------- */
+.build { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: start; }
+.build .lede { margin-bottom: 28px; }
+.stack { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.stack li { font-family: var(--mono); font-size: 13px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+.log { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.log-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.log-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
+.log-bar span { margin-left: 10px; }
+.log ol { list-style: none; margin: 0; padding: 12px 0; counter-reset: ln; }
+.log li { counter-increment: ln; display: grid; grid-template-columns: 44px 92px 1fr; gap: 0 14px; padding: 12px 22px 12px 0; font-size: 15px; line-height: 1.5; }
+.log li::before { content: counter(ln, decimal-leading-zero); font-family: var(--mono); font-size: 12px; color: var(--dim); text-align: right; padding-top: 3px; }
+.log li b { font-family: var(--mono); font-weight: 400; font-size: 13px; color: var(--accent); padding-top: 2px; }
+.log li span { color: var(--ink); }
+.log li em { font-style: normal; color: var(--muted); }
+.log .ok { color: #5fd38d; font-family: var(--mono); }
+
+/* ---------- Services: numbered editorial list ---------- */
+html.me .bento { counter-reset: svc; }
+html.me .bento li { counter-increment: svc; position: relative; padding-left: 64px; }
+html.me .bento li::before { content: counter(svc, decimal-leading-zero); position: absolute; left: 0; top: 22px; font-family: var(--mono); font-size: 14px; color: var(--accent); }
+html.me .bento b { font-size: 24px; letter-spacing: -0.02em; }
+html.me .studio-cta { border-top-color: var(--accent); }
+
+/* ---------- Contact ---------- */
+html.me .contact { border-top: 0; padding-top: 104px; }
+html.me .contact-box { background: var(--accent-fill); border: 0; color: #fff; }
+html.me .contact-box h2 { font-size: clamp(40px, 6vw, 84px); max-width: 14ch; }
+html.me .contact-box p { opacity: .9; }
+html.me .contact-box .button.primary { background: #0b0c0f; color: #fff; }
+html.me .contact-box .button.ghost { border-color: rgba(255,255,255,.45); color: #fff; }
+html.me .contact-box .button.ghost:hover { border-color: #fff; }
+html.me .contact-box .steps { margin: 8px 0 44px; }
+html.me .contact-box .steps li { border-top-color: rgba(255,255,255,.5); }
+html.me .contact-box .steps li::before { color: #fff; opacity: .75; }
+
+/* ---------- Motion (off under reduced motion) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* The headline: the vague line stays dim, the second line comes into focus. */
+  .hero-ed h1 .l1 { animation: rise .8s var(--ease-out) both; }
+  .hero-ed h1 .l2 { animation: focus-in 1.1s var(--ease-out) .35s both; }
+  .hero-ed .hero-intro, .hero-ed .actions { animation: rise .8s var(--ease-out) .55s both; }
+  .hero-ed .hero-phones .front { animation: rise-front 1s var(--ease-out) .25s both; }
+  .hero-ed .hero-phones .back { animation: rise-back 1s var(--ease-out) .4s both; }
+}
+@keyframes focus-in { from { opacity: 0; filter: blur(14px); transform: translateY(.12em); } to { opacity: 1; filter: none; transform: none; } }
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+  .hero-ed { grid-template-columns: 1fr; min-height: 0; }
+  .hero-ed .hero-phones { height: 500px; margin-right: 0; max-width: 520px; }
+  .hero-ed .hero-phones .phone { width: 230px; }
+  .hero-ed .hero-phones .back { left: 170px; }
+  .feature { grid-template-columns: 1fr; }
+  .feature .body { border-left: 0; border-top: 1px solid var(--line); }
+  .build { grid-template-columns: 1fr; gap: 36px; }
+  html.me .numbers li:nth-child(3) { border-left: 0; padding-left: 0; }
+  html.me .numbers li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 640px) {
+  .hero-ed h1 { font-size: clamp(36px, 11vw, 56px); margin-bottom: 28px; }
+  .hero-ed h1 .l1, .hero-ed h1 .l2 { white-space: normal; }
+  .hero-intro { align-items: flex-start; gap: 16px; }
+  .hero-ed .hero-photo { width: 84px; }
+  .hero-ed .sub { font-size: 16px; }
+  .hero-ed .hero-phones { height: 330px; }
+  .hero-ed .hero-phones .phone { width: 150px; border-radius: 26px; padding: 5px; }
+  .hero-ed .hero-phones .phone img { border-radius: 21px; }
+  .hero-ed .hero-phones .back { left: 110px; }
+  html.me .numbers li { padding: 32px 16px 36px; }
+  html.me .numbers li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  html.me .numbers b { font-size: clamp(40px, 12vw, 56px); }
+  html.me .rast-head { grid-template-columns: 1fr; }
+  .feature { margin-top: 80px; }
+  .log li { grid-template-columns: 30px 1fr; padding-right: 16px; }
+  .log li b { grid-column: 2; }
+  .log li span { grid-column: 2; }
+  html.me .bento li { padding-left: 44px; }
+}
+
+/* Contact box is crimson: its label and the step lines turn white */
+html.me .contact-box .label { color: rgba(255,255,255,.82); }
+html.me .contact-box .label b { color: #fff; }
+html.me.motion-js .contact-box .steps li::after { background: #fff; }

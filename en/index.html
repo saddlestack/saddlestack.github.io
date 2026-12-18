@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="me">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,9 +14,11 @@
 <link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/">
 <link rel="alternate" hreflang="en" href="https://saddlestack.github.io/en/">
 <link rel="preload" href="../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=6">
+<link rel="stylesheet" href="../assets/style.css?v=7">
+<link rel="stylesheet" href="../assets/me.css?v=2">
+<meta name="theme-color" content="#0b0c0f">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
-<script src="../assets/motion.js?v=4" defer></script>
+<script src="../assets/motion.js?v=5" defer></script>
 </head>
 <body>
 
@@ -24,8 +26,8 @@
   <a class="name" href="./">Dávid Michal Bulko</a>
   <nav aria-label="Main">
     <a class="hide-sm" href="#projects">Projects</a>
+    <a class="hide-sm" href="#build">How I build</a>
     <a class="hide-sm" href="#experience">Experience</a>
-    <a class="hide-sm" href="#how">How I work</a>
     <a href="../studio/en/">Studio</a>
     <a href="#contact">Contact</a>
     <a href="../" hreflang="cs" lang="cs">CZ</a>
@@ -34,17 +36,17 @@
 
 <main>
 
-<div class="wrap hero hero-me">
+<div class="wrap hero hero-ed">
   <div class="hero-copy">
-    <div class="hero-photo"><img src="../img/david.jpg" width="600" height="900" alt="Dávid Michal Bulko" fetchpriority="high"></div>
-    <div class="hero-text">
-      <p class="label">Solution architect · Prague</p>
-      <h1>Hi, I'm Dávid.</h1>
-      <p class="sub">Eight years in IT, mostly in banking. I turn vague briefs into solutions a team can build. With Alex, I build apps and websites at <a href="../studio/en/">our studio, Rast</a>.</p>
-      <div class="actions">
-        <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Hi%20D%C3%A1vid">Email me <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="button ghost" href="#projects">See my work</a>
-      </div>
+    <p class="label">Solution architect and builder · Prague</p>
+    <h1 class="split"><span class="l1">Vague brief in.</span> <span class="l2">Shipped app out<i>.</i></span></h1>
+    <div class="hero-intro">
+      <div class="hero-photo"><img src="../img/david.jpg" width="600" height="900" alt="Dávid Michal Bulko" fetchpriority="high"></div>
+      <p class="sub">Hi, I'm Dávid. Eight years in IT, mostly in banking. I turn vague briefs into specs a team can build from, then build with AI agents and test that it works. With Alex, I build apps and websites at <a href="../studio/en/">our studio, Rast</a>.</p>
+    </div>
+    <div class="actions">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Hi%20D%C3%A1vid">Email me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="#projects">See what I built</a>
     </div>
   </div>
   <div class="hero-phones" aria-hidden="true">
@@ -66,16 +68,16 @@
 
 <section class="numbers" aria-label="In numbers">
   <div class="wrap"><ul>
-    <li><b>11 people</b><span>in the team of analysts and architects I lead</span></li>
+    <li><b>11</b><span>people in the team of analysts and architects I lead</span></li>
     <li><b>30+</b><span>banking processes I've analysed</span></li>
-    <li><b>10 to 15</b><span>processes from my analysis that went into production</span></li>
+    <li><b>10–15</b><span>processes from my analysis that went into production</span></li>
     <li><b>2022</b><span>when I started building my own app, RAST</span></li>
   </ul></div>
 </section>
 
 <section id="projects" class="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <p class="label">Projects</p>
+    <p class="label"><b>01</b> Projects</p>
     <h2 id="projects-h">What I've built</h2>
 
     <article class="rast-head">
@@ -83,7 +85,7 @@
         <p class="meta">since 2022 · iOS and web · Flutter, React</p>
         <h3>RAST</h3>
         <p>An app for personal trainers. Trainers plan workouts, manage clients and track their progress. Clients see their plan on their phone and log what they did. It's on the App Store, currently in beta.</p>
-        <p class="who">Me: product, UX, architecture of the client apps, the web app, App Store releases. Alex: backend and infrastructure.</p>
+        <p class="who">Me: product, UX, architecture of the client apps, the web app, App Store releases. Alex: backend and infrastructure. The idea goes back to my master's thesis (2021 to 2022).</p>
       </div>
       <div>
         <p class="decision">The web app and the mobile app follow the same rules, each in its own programming language. To keep them in step, a script checks every change against both and keeps a list of the places where they still differ. So a trainer sees the same numbers on the web and on the phone.</p>
@@ -102,25 +104,46 @@
       <figure><div class="phone"><img src="../img/rast/progress.jpg" width="600" height="1300" loading="lazy" alt="RAST: estimated one-rep max for the squat over time"></div><figcaption>Client progress</figcaption></figure>
     </div>
 
-    <div class="more">
-      <article class="card">
+    <article class="feature">
+      <img class="cover" src="../img/pbcw-cover.svg" width="1200" height="560" loading="lazy" alt="Illustration: a night route from Prague to Brno, with a cocktail glass on the way">
+      <div class="body">
         <p class="meta">2026 to 2027 · iOS and Android · client project</p>
         <h3>Prague &amp; Brno Cocktail Week</h3>
         <p>An app for visitors to the cocktail festival in Prague and Brno, launching in February 2027.</p>
+        <p class="soon">Screenshots after the launch.</p>
         <div class="links"><a href="https://praguecocktailweek.cz">praguecocktailweek.cz ↗</a></div>
-      </article>
-      <article class="card">
-        <p class="meta">2021 to 2022 · master's thesis, CTU</p>
-        <h3>FitWolfe</h3>
-        <p>A web app for trainers and a mobile app for their clients. I wrote all of it by hand, before AI tools. I came back to the same problem later with RAST.</p>
-        <div class="links"><a href="https://github.com/saddlestack/fitwolfe">GitHub ↗</a></div>
-      </article>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="build" class="build-sec" aria-labelledby="build-h">
+  <div class="wrap build">
+    <div>
+      <p class="label"><b>02</b> How I build</p>
+      <h2 id="build-h">AI writes the code. I make the calls.</h2>
+      <p class="lede">I use AI tools across the whole process: analysis, design, code and testing. I own the architecture, make the decisions and check the result. Before I tell you something is done, I test it. If I can't test it, I tell you so.</p>
+      <p class="lede">I like passing it on, too: I've onboarded 10 to 15 new colleagues and wrote my team's onboarding material.</p>
+      <ul class="stack" aria-label="Tools">
+        <li>Claude Code</li><li>Flutter</li><li>React</li><li>iOS · App Store</li>
+      </ul>
+    </div>
+    <div class="log" role="img" aria-label="How a feature gets built in RAST, in five steps">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · how a feature ships</span></div>
+      <ol>
+        <li><b>spec</b><span>I write what the feature must do, so an agent can build from it. <em>Or I turn your brief into one.</em></span></li>
+        <li><b>build</b><span>A coding agent writes the code. <em>I review every change.</em></span></li>
+        <li><b>parity</b><span>A script checks that web and mobile follow the same rules.</span></li>
+        <li><b>ui-check</b><span>A script opens every changed screen in a real browser.</span></li>
+        <li><b>release</b><span>I ship the iOS build to the App Store. <em class="ok">✓ live in beta</em></span></li>
+      </ol>
     </div>
   </div>
 </section>
 
 <section id="services" aria-labelledby="services-h">
   <div class="wrap">
+    <p class="label"><b>03</b> Services</p>
     <h2 id="services-h">What I can do for you</h2>
     <p class="lede">I join where your team needs me: before the build, during it, or when a project is stuck.</p>
     <ul class="bento">
@@ -143,6 +166,7 @@
 
 <section id="experience" aria-labelledby="experience-h">
   <div class="wrap">
+    <p class="label"><b>04</b> Experience</p>
     <h2 id="experience-h">Where I've worked</h2>
     <p class="lede">I started as a tester and developer, moved into analysis and architecture, and now lead a team.</p>
     <ul class="timeline">
@@ -198,25 +222,18 @@
   </div>
 </section>
 
-<section id="how" class="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <p class="label">How I work</p>
-    <h2 id="how-h">AI helps at every stage. I make the calls.</h2>
-    <p class="lede">I use AI tools across the whole process: analysis, design, code and testing. I own the architecture, make the decisions and check the result. In RAST, a script checks every screen change in a real browser. Before I tell you something is done, I test it. If I can't test it, I tell you so.</p>
-    <ol class="steps">
-      <li>A short call about the project and where you need me. It's free.</li>
-      <li>We agree on the scope, the hours per week and the rate.</li>
-      <li>I work with your team and in your tools, remotely or in Prague.</li>
-      <li>I invoice as a freelancer, so there's no employment contract to sort out.</li>
-    </ol>
-  </div>
-</section>
-
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="contact-box">
+      <p class="label"><b>05</b> Let's work together</p>
       <h2 id="contact-h">Tell me what you're working on</h2>
       <p>Write to dmbulko@gmail.com with a few sentences about the project and what you need help with. I reply within two working days.</p>
+      <ol class="steps">
+        <li>A short call about the project and where you need me. It's free.</li>
+        <li>We agree on the scope, the hours per week and the rate.</li>
+        <li>I work with your team and in your tools, remotely or in Prague.</li>
+        <li>I invoice as a freelancer, so there's no employment contract to sort out.</li>
+      </ol>
       <div class="actions">
         <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Project%20enquiry">Email me <span class="arrow" aria-hidden="true">→</span></a>
         <a class="button ghost" href="https://github.com/saddlestack">GitHub</a>
