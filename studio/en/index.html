@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="me">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,8 +15,10 @@
 <link rel="alternate" hreflang="en" href="https://saddlestack.github.io/studio/en/">
 <link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../assets/me.css?v=4">
+<meta name="theme-color" content="#0b0c0f">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
-<script src="../../assets/motion.js?v=5" defer></script>
+<script src="../../assets/motion.js?v=6" defer></script>
 </head>
 <body>
 
@@ -33,24 +35,30 @@
 
 <main>
 
-<div class="wrap hero">
+<div class="wrap hero hero-ed hero-studio">
   <div class="hero-copy">
-    <h1>We build your whole app.</h1>
+    <p class="label">Two-person studio · Prague</p>
+    <h1 class="split"><span class="l1">From screen</span> <span class="l2">to server<i>.</i></span></h1>
     <p class="sub">There are two of us. Dávid designs and builds the apps, Alex runs the backend and servers. Nothing gets handed between vendors, and you talk to the people who do the work.</p>
     <div class="actions">
       <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Project%20enquiry%20for%20Rast">Email us <span class="arrow" aria-hidden="true">→</span></a>
       <a class="button ghost" href="#projects">See our work</a>
     </div>
   </div>
-  <div class="hero-phones" aria-hidden="true">
-    <div class="phone back"><img src="../../img/rast/exercise.jpg" width="600" height="1300" alt=""></div>
-    <div class="phone front"><img src="../../img/rast/plan.jpg" width="600" height="1300" alt="" fetchpriority="high"></div>
+  <div class="stack3d" aria-hidden="true">
+    <div class="rig">
+      <div class="plate p-srv" style="--k:0"><span class="tag">servers · ops</span><ul class="racks"><li></li><li></li><li></li></ul></div>
+      <div class="plate p-data" style="--k:1"><span class="tag">data</span><ul class="cells"><li>clients</li><li>plans</li><li>workouts</li><li>progress</li></ul></div>
+      <div class="plate p-api" style="--k:2"><span class="tag">API</span><ul class="rows"><li><b>GET</b> /plans</li><li><b>GET</b> /clients</li><li><b>GET</b> /progress</li><li><b>POST</b> /sign-in</li></ul></div>
+      <div class="plate p-app" style="--k:3"><img src="../../img/rast/plan.jpg" width="600" height="1300" alt="" fetchpriority="high"><span class="tag">app · iOS + web</span></div>
+    </div>
+    <ul class="owners"><li class="d">Dávid: the app, web and App Store</li><li class="a">Alex: API, data and servers</li></ul>
   </div>
 </div>
 
 <section id="projects" class="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <p class="label">Projects</p>
+    <p class="label"><b>01</b> Projects</p>
     <h2 id="projects-h">What we've built</h2>
 
     <article class="rast-head">
@@ -58,7 +66,7 @@
         <p class="meta">since 2022 · iOS and web · our own product</p>
         <h3>Rast Health</h3>
         <p>An app for personal trainers. Trainers plan workouts, manage clients and track their progress. Clients see their plan on their phone and log what they did. It's on the App Store, currently in beta.</p>
-        <p class="who">Dávid: product, UX, architecture of the client apps, the web app, App Store releases. Alex: backend and infrastructure.</p>
+        <p class="who">Dávid: product, UX, architecture of the client apps, the web app, App Store releases. Alex: backend architecture, the data model and the servers.</p>
       </div>
       <div>
         <p class="decision">The web app and the mobile app follow the same rules, each in its own programming language. To keep them in step, a script checks every change against both and keeps a list of the places where they still differ. So a trainer sees the same numbers on the web and on the phone.</p>
@@ -76,20 +84,22 @@
       <figure><div class="phone"><img src="../../img/rast/progress.jpg" width="600" height="1300" loading="lazy" alt="Rast Health: estimated one-rep max for the squat over time"></div><figcaption>Client progress</figcaption></figure>
     </div>
 
-    <div class="more one">
-      <article class="card">
+    <article class="feature">
+      <img class="cover" src="../../img/pbcw-cover.svg" width="1200" height="560" loading="lazy" alt="Illustration: a night route from Prague to Brno, with a cocktail glass on the way">
+      <div class="body">
         <p class="meta">2026 to 2027 · iOS and Android · client project</p>
         <h3>Prague &amp; Brno Cocktail Week</h3>
         <p>An app for visitors to the cocktail festival in Prague and Brno, launching in February 2027.</p>
+        <p class="soon">Screenshots after the launch.</p>
         <div class="links"><a href="https://praguecocktailweek.cz">praguecocktailweek.cz ↗</a></div>
-      </article>
-    </div>
+      </div>
+    </article>
   </div>
 </section>
 
 <section id="team" class="team" aria-labelledby="team-h">
   <div class="wrap">
-    <p class="label">Who we are</p>
+    <p class="label"><b>02</b> Who we are</p>
     <h2 id="team-h">Two people, each owning their half</h2>
     <p class="lede">The split is clear from day one. You know who answers for what, and nothing falls through the gap between two companies.</p>
     <div class="duo">
@@ -113,17 +123,17 @@
       </article>
       <article class="person">
         <div class="person-head">
-          <img class="person-photo" src="../../img/alex-card.jpg?v=2" width="300" height="400" alt="Oleksandr Chmel" loading="lazy">
+          <img class="person-photo" src="../../img/alex-card.jpg?v=4" width="300" height="400" alt="Oleksandr Chmel" loading="lazy">
           <div>
             <p class="meta">Backend and servers</p>
             <h3>Oleksandr Chmel</h3>
-            <p>Almost ten years building backends. Now a solution architect in energy.</p>
+            <p>Backend engineer and solution architect. Five years on Rossmann's e-shop and app at Etnetera, now energy data at DNAi. Lectures at FIT CTU.</p>
           </div>
         </div>
         <ul>
           <li>backend analysis and architecture</li>
           <li>backend and APIs</li>
-          <li>databases</li>
+          <li>databases and the data model</li>
           <li>accounts and sign-in</li>
           <li>servers and operations</li>
         </ul>
@@ -134,6 +144,7 @@
 
 <section id="services" class="services" aria-labelledby="services-h">
   <div class="wrap">
+    <p class="label"><b>03</b> Services</p>
     <h2 id="services-h">What we can help with</h2>
     <p class="lede">From a website for a small business to a mobile app with its own backend. We always start with what exactly you need.</p>
     <ul class="bento">
@@ -149,7 +160,7 @@
 
 <section id="how" class="how" aria-labelledby="how-h">
   <div class="wrap">
-    <p class="label">How we work</p>
+    <p class="label"><b>04</b> How we work</p>
     <h2 id="how-h">AI helps at every stage. We make the calls.</h2>
     <p class="lede">We use AI tools for analysis, design, code and testing. The architecture, the decisions and checking the result stay with us. Before we tell you something is done, we test it. If we can't test it, we tell you so.</p>
     <ol class="steps">
@@ -164,6 +175,7 @@
 <section id="contact" class="contact" aria-labelledby="contact-h">
   <div class="wrap">
     <div class="contact-box">
+      <p class="label"><b>05</b> Let's talk</p>
       <h2 id="contact-h">Tell us what you're working on</h2>
       <p>A few sentences on what you need and by when are enough. Dávid replies within two working days from dmbulko@gmail.com.</p>
       <div class="actions">

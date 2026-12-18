@@ -1,6 +1,6 @@
 /* Personal page only (html.me): dark first, bold editorial.
    Dávid, 2026-12-17: "bold editorial", "dark first", be remembered, read as a builder.
-   Loaded after style.css; the studio pages don't load it and keep their look. */
+   Loaded after style.css. Since 2026-12-18 the studio pages load it too ("make the studio page dark, as my personal page is"). */
 
 html.me {
   --bg: #0b0c0f;
@@ -169,3 +169,127 @@ html.me .contact-box .steps li::before { color: #fff; opacity: .75; }
 html.me .contact-box .label { color: rgba(255,255,255,.82); }
 html.me .contact-box .label b { color: #fff; }
 html.me.motion-js .contact-box .steps li::after { background: #fff; }
+
+
+/* =====================================================================
+   Round 3 (2026-12-18): "some 3D", "animations", studio page dark.
+   Two 3D pieces, both plain CSS 3D (no library), both still under reduced motion:
+   - personal page: a brief turns into a spec, then into the app, as you scroll (.scene)
+   - studio page: the app as a stack of layers, screen on top, servers at the bottom (.stack3d)
+   ===================================================================== */
+
+/* ---------- Scene: brief -> spec -> app (personal page) ---------- */
+html.me .scene { padding: 0; }
+.scene-grid { display: grid; grid-template-columns: minmax(0, 1fr) 560px; gap: 48px; align-items: center; padding-top: 104px; padding-bottom: 104px; }
+.scene-copy h2 { max-width: 13ch; }
+.phases { list-style: none; margin: 32px 0 0; padding: 0; max-width: 440px; }
+.phases li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--line); color: var(--dim); transition: color .4s; }
+.phases b { font-family: var(--mono); font-weight: 400; font-size: 13px; padding-top: 3px; transition: color .4s; }
+.phases li.on { color: var(--ink); }
+.phases li.on b { color: var(--accent); }
+
+/* Static layout (no motion, or before the script runs): the finished spec beside the phone */
+.scene-stage { position: relative; }
+.scene-stage .rig { display: grid; grid-template-columns: 1fr 190px; gap: 24px; align-items: center; }
+.notes { display: flex; flex-direction: column; gap: 8px; }
+.note { --t: 1; position: relative; display: grid; width: 100%; max-width: 300px; min-height: 50px; padding: 0 16px; border-radius: 8px; align-items: center; font-size: 15px; line-height: 1.3; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); overflow: hidden; }
+.note > span { grid-area: 1 / 1; padding: 10px 0; }
+/* The vague note: paper and a loose hand; the spec line: dark card, mono ID */
+.note::before { content: ""; position: absolute; inset: 0; background: #e9e6dc; opacity: calc(1 - var(--t)); }
+.note .v { position: relative; color: #1d1e22; font-size: 17px; font-style: italic; opacity: calc(1 - var(--t)); }
+.note .s { position: relative; color: var(--ink); opacity: var(--t); }
+.note .s em { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--accent); margin-right: 6px; }
+.scene-phone { width: 190px; }
+
+/* With motion: the section is tall, the stage stays pinned, motion.js moves the notes */
+.motion .scene { height: 300vh; }
+.motion .scene-pin { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; align-items: center; overflow: hidden; }
+.motion .scene-grid { padding-top: 0; padding-bottom: 0; width: 100%; }
+.motion .scene-stage { height: 620px; perspective: 1400px; }
+.motion .scene-stage .rig { display: block; position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; }
+.motion .notes { display: block; transform-style: preserve-3d; }
+.motion .note { position: absolute; left: -135px; top: -25px; width: 270px; will-change: transform; transform: translate3d(-90px, calc((var(--i) - 3) * 62px), 0); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
+.motion .scene-phone { position: absolute; left: -115px; top: -249px; width: 230px; transform: translate3d(150px, 0, -30px); will-change: transform, opacity; background: #08090b; outline: 1px solid #34363e; }
+.motion .scene-phone img { will-change: opacity; }
+/* A slow float while the notes are still loose; it fades out as they line up */
+@property --bob { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@media (prefers-reduced-motion: no-preference) {
+  .motion .note { translate: 0 calc(var(--bob) * (1 - var(--t))); animation: bob 4.6s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.8s); }
+}
+@keyframes bob { from { --bob: -8px; } to { --bob: 8px; } }
+
+/* ---------- Studio page ---------- */
+.hero-studio { grid-template-columns: minmax(0, 1fr) 460px; }
+.hero-studio h1 { font-size: clamp(48px, 7.4vw, 116px); }
+.hero-ed.hero-studio .sub { margin: 0 0 36px; color: var(--muted); }
+
+/* The stack: four plates seen from above at an angle. --gap spreads them apart. */
+@property --gap { syntax: "<length>"; inherits: true; initial-value: 84px; }
+.stack3d { --gap: 84px; position: relative; height: 560px; perspective: 1800px; display: grid; place-items: center; }
+.stack3d .rig { position: relative; width: 240px; height: 240px; margin-top: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(54deg + var(--my, 0) * -5deg)) rotateZ(calc(-40deg + var(--mx, 0) * 9deg)); }
+.plate { position: absolute; inset: 0; border-radius: 16px; background: #15161b; border: 1px solid #353841; padding: 14px 16px; display: flex; flex-direction: column; justify-content: flex-end; transform-style: preserve-3d;
+  transform: translateZ(calc(var(--k) * (var(--gap) + var(--sg, 0px)))); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.plate ul { list-style: none; margin: 10px 0 0; padding: 0; }
+.plate .tag { display: inline-block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+/* Dashed posts from each plate down to the one below */
+.plate:not(.p-srv)::before, .plate:not(.p-srv)::after { content: ""; position: absolute; width: 1px; height: calc(var(--gap) + var(--sg, 0px)); top: 100%; transform-origin: top; transform: rotateX(-90deg);
+  background: repeating-linear-gradient(to bottom, #5d606b 0 4px, transparent 4px 8px); }
+.plate::before { left: 0; top: 0; } .plate::after { right: -1px; top: 100%; }
+.plate.p-app { padding: 0; overflow: hidden; border: 1px solid var(--accent); background: #0b0c0f; }
+.p-app img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: .92; }
+.p-app .tag { position: absolute; left: 12px; bottom: 12px; padding: 5px 9px; border-radius: 999px; background: var(--accent-fill); color: #fff; }
+.p-app::before, .p-app::after { background: repeating-linear-gradient(to bottom, var(--accent) 0 4px, transparent 4px 8px) !important; }
+.rows li { padding: 4px 0; border-top: 1px solid #262830; color: var(--ink); }
+.rows b { font-weight: 400; color: #5fd38d; display: inline-block; width: 44px; }
+.cells { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cells li { border: 1px solid #2c2e36; border-radius: 6px; padding: 10px 8px 6px; color: var(--ink); background: #101115; }
+.racks li { height: 28px; margin-top: 8px; border-radius: 6px; background: #101115; border: 1px solid #2c2e36; position: relative; }
+.racks li::before { content: ""; position: absolute; right: 12px; top: 10px; width: 7px; height: 7px; border-radius: 50%; background: #5fd38d; box-shadow: -14px 0 0 #5fd38d, -28px 0 0 #2c2e36; }
+.owners { position: absolute; left: 0; right: 0; bottom: 0; list-style: none; margin: 0; padding: 0; display: grid; justify-content: center; gap: 6px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.owners li::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 8px; background: var(--accent); }
+.owners li.a::before { background: #8b8e98; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion .stack3d { animation: spread 1.6s var(--ease-out) .35s both; }
+  .motion .racks li::before { animation: blink 2.4s steps(2, jump-none) infinite; }
+  .motion .racks li:nth-child(2)::before { animation-delay: -.8s; }
+  .motion .racks li:nth-child(3)::before { animation-delay: -1.6s; }
+}
+@keyframes spread { from { --gap: 4px; opacity: 0; } 30% { opacity: 1; } to { --gap: 84px; opacity: 1; } }
+@keyframes blink { 50% { box-shadow: -14px 0 0 #2c2e36, -28px 0 0 #5fd38d; } }
+
+/* Studio: team cards and the project card in the dark look */
+html.me .person { background: var(--surface); }
+html.me .how .steps li { border-top-color: var(--line); }
+
+@media (max-width: 960px) {
+  .scene-grid { grid-template-columns: 1fr; gap: 24px; }
+  .motion .scene-grid { gap: 8px; }
+  .motion .scene-copy h2 { font-size: clamp(30px, 6vw, 48px); margin-bottom: 0; }
+  .motion .phases { margin-top: 16px; }
+  .motion .phases li { padding: 10px 0; font-size: 15px; }
+  .motion .scene-stage { height: 440px; }
+  .motion .scene-stage .rig { scale: .78; }
+  .hero-studio { grid-template-columns: 1fr; }
+  .stack3d { height: 480px; }
+}
+@media (max-width: 640px) {
+  .scene-stage .rig { grid-template-columns: 1fr 120px; gap: 14px; }
+  .scene-phone { width: 120px; }
+  .note { font-size: 14px; }
+  .motion .phases li { grid-template-columns: 52px 1fr; font-size: 14px; padding: 8px 0; }
+  .motion .phases li:not(.on) span { opacity: .55; }
+  .motion .scene-stage { height: 360px; }
+  .motion .scene-stage .rig { scale: .58; translate: -28px 0; }
+  .stack3d { height: 430px; }
+  .stack3d .rig { scale: .7; margin-top: -40px; }
+  .owners { font-size: 11px; }
+}
+
+/* The hero phones run off the right edge on purpose: clip them at the edge of main so the page
+   never scrolls sideways (clip, not hidden, keeps the scene's sticky stage working). */
+html.me main { overflow-x: clip; }
+/* Without motion all three phases are equal: nothing is "current" */
+html:not(.motion) .phases li { color: var(--muted); }
+html:not(.motion) .phases b { color: var(--accent); }
