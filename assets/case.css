@@ -65,6 +65,30 @@
 
 .case-end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 48px; }
 
+/* Tables: estimates, questions, decisions, risks */
+.case-table { margin-top: 40px; max-width: 900px; overflow-x: auto; }
+.case-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.case-table th { font-family: var(--mono); font-weight: 400; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--dim); text-align: left; padding: 0 16px 10px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.case-table td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.case-table td:first-child { color: var(--ink); }
+.case-table td small { display: block; font-size: 13px; color: var(--dim); margin-top: 2px; }
+.case-table .n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.case-table tr.changed td { color: var(--accent); }
+.case-table tr.total td { border-bottom: 0; font-weight: 600; }
+.case-table del { color: var(--dim); text-decoration-color: var(--accent); margin-right: 6px; }
+.case-table caption { caption-side: bottom; text-align: left; font-family: var(--mono); font-size: 13px; color: var(--dim); padding-top: 14px; }
+
+/* A short quote from a source document */
+.case-quote { max-width: 64ch; margin: 32px 0 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--accent); color: var(--muted); font-size: 17px; }
+.case-quote p { margin: 0 0 8px; }
+.case-quote cite { display: block; font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+
+/* Related pages at the end of a case */
+.case-more { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 900px; }
+.case-more a { display: block; border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.case-more a:hover { border-color: var(--accent); }
+.case-more small { display: block; font-family: var(--mono); font-size: 12px; color: var(--dim); margin-bottom: 4px; text-transform: uppercase; letter-spacing: .05em; }
+
 @media (max-width: 960px) {
   .case-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; }
 }
@@ -76,4 +100,14 @@
   .scores li { grid-template-columns: 1fr 3.5em; gap: 8px 12px; }
   .scores .bar { grid-column: 1 / -1; grid-row: 2; }
   .shows { grid-template-columns: 1fr; }
+  .case-more { grid-template-columns: 1fr; }
+  .case-table table { font-size: 14px; }
 }
+
+/* Case studies on the home page: two per row */
+.case-more.wide { max-width: none; margin-top: 48px; }
+.how .links { margin-top: 40px; }
+.sites-label { margin-top: 96px; }
+.sites-label + .case-more { margin-top: 20px; }
+.case-more.three { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; }
+@media (max-width: 960px) { .case-more.three { grid-template-columns: 1fr; } }

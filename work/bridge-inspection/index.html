@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="cs" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontrola mostů dronem: co AI slibovat nemá · Dávid Michal Bulko</title>
+<meta name="description" content="Případová studie: plán platformy, která hledá vady na fotkách mostů z dronu. Rešerše změnila mou odpověď: AI fotky třídí, rozhoduje inženýr a první část je úplně bez AI.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kontrola mostů dronem: co AI slibovat nemá">
+<meta property="og:description" content="Plán platformy, kde rešerše změnila odpověď: AI fotky třídí, rozhoduje inženýr.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/bridge-inspection/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/bridge-inspection/en/">
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../">Dávid Michal Bulko</a>
+  <nav aria-label="Hlavní">
+    <a class="hide-sm" href="../../#projekty">Projekty</a>
+    <a href="../../studio/">Studio</a>
+    <a href="../../#kontakt">Kontakt</a>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../#projekty">← Všechny projekty</a>
+    <p class="label">Případová studie · Domácí úkol</p>
+    <h1><span class="l1">Kontrola mostů dronem:</span> <span class="l2">co AI slibovat nemá<i>.</i></span></h1>
+    <p class="sub">Domácí úkol do výběrového řízení na technického vedoucího projektů: naplánovat platformu, která hledá vady na fotkách mostů z dronu. Než jsem cokoli navrhl, prostudoval jsem obor, a to mou odpověď změnilo.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Technický vedoucí projektu (úkol)</span></li>
+      <li><b>Kdy</b><span>Srpen až září 2026, 9 dní</span></li>
+      <li><b>Výstup</b><span>31 stran a přílohy</span></li>
+      <li><b>Metoda</b><span>Rešerše s AI, čísla ověřená ručně</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="V číslech">
+  <div class="wrap"><ul>
+    <li><b>39</b><span>číslovaných zdrojů, každé klíčové číslo dohledané k originálu</span></li>
+    <li><b>~375</b><span>člověkodní na první fázi, rozpětí 320 až 470</span></li>
+    <li><b>8</b><span>týdnů na první část, která je úplně bez AI</span></li>
+    <li><b>5</b><span>architektonických rozhodnutí, každé i s nevýhodou</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="brief-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> Zadání</p>
+    <h2 id="brief-h">AI, která najde praskliny, rez a odprýskaný beton.</h2>
+    <div class="case-body">
+      <p>Kontroly mostů jsou pomalé, nebezpečné a závisí na oku jednoho člověka. Zadání: drony nafotí tisíce snímků ve vysokém rozlišení, AI vady najde a zařadí a inženýři nálezy projdou na dashboardu a vyexportují zprávu pro úřad. Začít MVP pro regionální dopravní úřad a pak vyrůst v platformu pro velké zákazníky.</p>
+      <p>Šest otázek: plán rozvoje, architektura, postup s AI, odhad v člověkodnech, tým a tři největší rizika.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="research-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Nejdřív rešerše</p>
+    <h2 id="research-h">Tvar řešení rozhodla tři fakta, ještě před návrhem.</h2>
+    <ul class="bento">
+      <li><span class="tag">Zákon</span><b>Dron smí pomáhat, ne nahradit</b><span>Americké federální pokyny říkají, že technika smí inspektory doplnit, ne nahradit. Některé kontroly se dělají rukou a kvalifikovaný inspektor musí být na místě.</span></li>
+      <li><span class="tag">Kamera</span><b>Jemné praskliny nejsou vidět</b><span>Z bezpečných 3 m pokryje jeden pixel asi 1,3 mm betonu. Šířka praskliny, kterou musí inspektoři hlásit, je 0,1 mm, zhruba třináctkrát méně.</span></li>
+      <li><span class="tag">Trh</span><b>Evidenční systémy fotky neřeší</b><span>Úřady už systémy pro správu mostů mají. Podle veřejných materiálů žádný z nich snímky z dronu neanalyzuje. Tahle mezera je produkt.</span></li>
+      <li><span class="tag">Náklady</span><b>Dron práci jen přesune</b><span>Ušetří čas v terénu a přidá ho v kanceláři: někdo musí projít 675 fotek u běžného mostu a až 4 000 u velkého.</span></li>
+    </ul>
+    <p class="decision">Začal jsem se dvěma tvrzeními. První platilo: produkt je podepsaný záznam o kontrole, ne detektor. Druhé padlo: myslel jsem, že limitem jsou trénovací data. Rešerše ukázala, že na skutečných fotkách mostů je slabým místem samotná AI, a zákon její hodnotu stejně omezuje. Změnil jsem plán, ne důkazy.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="ranker-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Klíčové rozhodnutí</p>
+    <h2 id="ranker-h">AI fotky seřadí. Rozhodne inženýr.</h2>
+    <div class="case-body">
+      <p>Zveřejněné výsledky na skutečných fotkách z kontrol jsou slabé: 24,2 % mAP na největší veřejné datové sadě, 32 % přesných shod na skutečných mostech. Smlouva, která slíbí míru detekce, by byla slib, který nesplníme.</p>
+      <p>AI proto fotky seřadí: ty, na kterých vada nejspíš je, jdou první. To je mnohem snazší úloha a zákazník si kupuje právě ji: inženýra, který uvidí všechno podstatné bez hodin navíc v kanceláři. Zavázali bychom se k propustnosti kontroly a řekli to na první obchodní schůzce, ne na poslední.</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Rozhodnutí</th><th>Proč</th><th>Co to stojí</th></tr></thead>
+        <tbody>
+          <tr><td>AI řadí, nedetekuje</td><td>Řazení je splnitelné a měřitelné</td><td>Klienti se budou ptát na přesnost</td></tr>
+          <tr><td>Závažnost počítá pravidlo</td><td>Stupně jsou prahy na naměřené velikosti; pravidla jdou zkontrolovat a změnit bez přetrénování</td><td>Je potřeba krok s měřením</td></tr>
+          <tr><td>Žádné automatické určení polohy vady</td><td>GPS je pod mostovkou slabé, a právě tam vady jsou</td><td>Víc klikání pro inženýra</td></tr>
+          <tr><td>Trénovat jen na datech, která smíme použít komerčně</td><td>Model nejde „odtrénovat“; jedna špatná datová sada znamená začít znovu</td><td>Menší trénovací sada</td></tr>
+          <tr><td>Let a 3D mapování koupit</td><td>Hotové produkty existují; postavit je je práce pro jinou firmu</td><td>Kvalitu snímků nemáme v rukou</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="slice-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> MVP</p>
+    <h2 id="slice-h">První část je bez AI.</h2>
+    <div class="case-body">
+      <p>Čtyři měsíce jsou moc dlouho na to, abychom zjistili, jestli inspektoři nástroj vůbec budou používat. Prvních osm týdnů proto staví část, která je užitečná sama o sobě, s jednoduchým řazením místo modelu. Pokud inspektoři nástroj na procházení fotek nepřijmou, žádný model produkt nezachrání, a je lepší to vědět v 8. týdnu než ve 4. měsíci.</p>
+    </div>
+    <div class="log" role="img" aria-label="První část MVP v pěti krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>část 1 · ~8 týdnů</span></div>
+      <ol>
+        <li><b>nahrání</b><span>40 až 150 GB na most. Po výpadku spojení pokračuje a nenahrává znovu, co už dorazilo.</span></li>
+        <li><b>rozmazání</b><span>Obličeje a SPZ se rozmažou dřív, než fotku kdokoli otevře. <em>Zákonná podmínka, teď levná, později zničující.</em></span></li>
+        <li><b>kvalita</b><span>Rozmazané a špatně exponované fotky se vyřadí, dokud může posádka letět znovu.</span></li>
+        <li><b>kontrola</b><span>Inženýr fotky projde a každý nález přiřadí k části mostu.</span></li>
+        <li><b>export</b><span>Soubor ve federálním formátu a jeden pro vlastní systém úřadu. <em class="ok">✓ brána pokračovat / nepokračovat</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="est-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> Odhad</p>
+    <h2 id="est-h">Záměrně hrubý, s ukázaným postupem.</h2>
+    <div class="case-body">
+      <p>Otázky, které číslo hýbou nejvíc, zůstaly bez odpovědi, takže přesně vypadající číslo by bylo falešně přesné. Každý výstup jsem ohodnotil S, M nebo L a vynásobil: analýza, vývoj a testování zaberou zhruba stejně, kromě práce na AI, kde je experimentování zároveň testováním.</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Blok</th><th class="n">Vývoj MD</th><th class="n">×</th><th class="n">Celkem MD</th></tr></thead>
+        <tbody>
+          <tr><td>Základy</td><td class="n">20</td><td class="n">3</td><td class="n">60</td></tr>
+          <tr><td>Dostat data dovnitř</td><td class="n">18</td><td class="n">3</td><td class="n">54</td></tr>
+          <tr><td>AI</td><td class="n">50</td><td class="n">2</td><td class="n">100</td></tr>
+          <tr><td>Pracovní prostor inženýra</td><td class="n">28</td><td class="n">3</td><td class="n">84</td></tr>
+          <tr><td>Podpis a auditní stopa</td><td class="n">20</td><td class="n">3</td><td class="n">60</td></tr>
+          <tr><td>Spuštění pilotu</td><td class="n">10</td><td class="n">1,5</td><td class="n">15</td></tr>
+          <tr class="total"><td>Fáze 1</td><td class="n"></td><td class="n"></td><td class="n">≈ 373</td></tr>
+        </tbody>
+        <caption>Šest lidí na plný úvazek, tři specialisté na část úvazku a dodavatel anotací</caption>
+      </table>
+    </div>
+    <blockquote class="case-quote">
+      <p>Výpočet dá dva a půl měsíce, kalendář dá čtyři, a právě v tom rozdílu projekty tohohle typu skutečně žijí.</p>
+      <cite>Z mé odpovědi, přeloženo</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="risk-h">
+  <div class="wrap">
+    <p class="label"><b>06</b> Rizika</p>
+    <h2 id="risk-h">Každé riziko má signál, který se dá sledovat.</h2>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Riziko</th><th>Včasné varování</th><th>Po opatřeních</th></tr></thead>
+        <tbody>
+          <tr><td>AI není na mostech tohoto zákazníka dost dobrá</td><td>Do 12. týdne řazení na fotkách z pilotu nepřekoná jednoduchý základ</td><td>Střední. Produkt funguje dál, jen ušetří méně času</td></tr>
+          <tr><td>Nedostaneme se do procesu úřadu</td><td>Při začátku návrhu pořád nevíme, jaký systém úřad používá</td><td>Nízké až střední, pokud export dodrží federální formát</td></tr>
+          <tr><td>Kvalitu fotek nemáme v rukou</td><td>Kontrola kvality vyřadí na prvních dvou mostech příliš mnoho fotek</td><td>Střední. Omezí ho specifikace snímání, neodstraní</td></tr>
+          <tr><td>Dva kvalifikovaní inspektoři, které potřebujeme, ještě nejsou</td><td>Žádný jmenovaný kandidát v době, kdy má být hotový návod k anotaci</td><td>Střední. Vývoj běží dál, akceptační test počká</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="decision">Odpověď končí čtyřmi otázkami, které bych položil, než se zavážu k plánu nebo ceně, a doporučením nabídnout nejdřív krátkou úvodní analýzu za pevnou cenu, potom práci na čas a materiál. Za platformu a záznam, který vytváří, bychom ručili. Míru detekce bychom negarantovali.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="shows-h">
+  <div class="wrap">
+    <p class="label"><b>07</b> Co to ukazuje</p>
+    <h2 id="shows-h">Jak přistupuju k oboru, který neznám.</h2>
+    <div class="case-body">
+      <p>S mosty, drony ani počítačovým viděním jsem předtím nepracoval. Velkou část čtení zdrojů udělaly AI nástroje; každé číslo, na kterém plán stojí, jsem ověřil v původním dokumentu.</p>
+    </div>
+    <ul class="shows">
+      <li>Nejdřív rešerše, pak návrh, a změnit tezi, když to důkazy říkají.</li>
+      <li>Říct včas a písemně, co AI neumí.</li>
+      <li>Zúžit první verzi na nejmenší věc, která otestuje nejrizikovější předpoklad.</li>
+      <li>Odhadovat s ukázaným postupem a pojmenovat, co by číslo pohnulo.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=P%C5%99%C3%ADpadov%C3%A1%20studie%3A%20kontrola%20most%C5%AF">Vyžádat celý dokument <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../#projekty">Všechny projekty</a>
+    </div>
+    <ul class="case-more" aria-label="Další případové studie">
+      <li><a href="../rast-rewrite/"><small>Případová studie</small>Přepis Rastu: jednodušší, ne větší</a></li>
+      <li><a href="../verify-ui/"><small>Popis</small>„Hotovo“ potřebuje důkaz: kontrola UI pro AI agenty</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../">Dávid Michal Bulko</a> · <a href="../../studio/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · IČO 30227259</p>
+    <p>Uralská 689/7, 160 00 Praha 6</p>
+    <p>Podnikatel zapsaný v živnostenském rejstříku.</p>
+  </div>
+</footer>
+
+</body>
+</html>

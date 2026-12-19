@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rast · aplikace od zadání po servery</title>
-<meta name="description" content="Rast je studio dvou lidí. Dávid navrhuje a staví aplikace, Alex má na starosti backend a servery. Mobilní aplikace, webové aplikace a weby, včetně backendu.">
+<meta name="description" content="Rast je studio dvou lidí. Stavíme oba, od obrazovky po server: Dávid se specializuje na produkt a aplikace, Alex na backend a servery. Mobilní aplikace, webové aplikace a weby.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rast · aplikace od zadání po servery">
-<meta property="og:description" content="Rast je studio dvou lidí. Dávid navrhuje a staví aplikace, Alex má na starosti backend a servery. Mobilní aplikace, webové aplikace a weby, včetně backendu.">
+<meta property="og:description" content="Rast je studio dvou lidí. Stavíme oba, od obrazovky po server: Dávid se specializuje na produkt a aplikace, Alex na backend a servery. Mobilní aplikace, webové aplikace a weby.">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:image" content="https://saddlestack.github.io/img/og-studio.png">
 <link rel="icon" href="../assets/favicon-studio.svg" type="image/svg+xml">
@@ -16,6 +16,7 @@
 <link rel="preload" href="../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/style.css?v=7">
 <link rel="stylesheet" href="../assets/me.css?v=4">
+<link rel="stylesheet" href="../assets/case.css?v=6">
 <meta name="theme-color" content="#0b0c0f">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 <script src="../assets/motion.js?v=6" defer></script>
@@ -39,7 +40,7 @@
   <div class="hero-copy">
     <p class="label">Studio pro dva · Praha</p>
     <h1 class="split"><span class="l1">Od obrazovky</span> <span class="l2">po server<i>.</i></span></h1>
-    <p class="sub">Jsme dva. Dávid navrhuje a staví aplikace, Alex má na starosti backend a servery. Nic se nepředává mezi dodavateli a mluvíte s lidmi, kteří na projektu opravdu dělají.</p>
+    <p class="sub">Jsme dva a stavíme oba, od obrazovky po server. Dávid se specializuje na produkt, design a aplikace, Alex na backend, data a servery. Nic se nepředává mezi dodavateli a mluvíte s lidmi, kteří na projektu opravdu dělají.</p>
     <div class="actions">
       <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Popt%C3%A1vka%20pro%20Rast">Napište nám <span class="arrow" aria-hidden="true">→</span></a>
       <a class="button ghost" href="#projekty">Co jsme postavili</a>
@@ -52,7 +53,7 @@
       <div class="plate p-api" style="--k:2"><span class="tag">API</span><ul class="rows"><li><b>GET</b> /plans</li><li><b>GET</b> /clients</li><li><b>GET</b> /progress</li><li><b>POST</b> /sign-in</li></ul></div>
       <div class="plate p-app" style="--k:3"><img src="../img/rast/plan.jpg" width="600" height="1300" alt="" fetchpriority="high"><span class="tag">aplikace · iOS + web</span></div>
     </div>
-    <ul class="owners"><li class="d">Dávid: aplikace, web a App Store</li><li class="a">Alex: API, data a servery</li></ul>
+    <ul class="owners"><li class="d">Dávid vede: aplikace, web a App Store</li><li class="a">Alex vede: API, data a servery</li></ul>
   </div>
 </div>
 
@@ -66,11 +67,12 @@
         <p class="meta">od 2022 · iOS a web · vlastní produkt</p>
         <h3>Rast Health</h3>
         <p>Aplikace pro osobní trenéry. Trenér v ní plánuje tréninky, vede klienty a sleduje jejich pokrok. Klient má plán v telefonu a zapisuje, co odcvičil. Je na App Store, zatím v betě.</p>
-        <p class="who">Dávid: produkt, UX, architektura klientských aplikací, webová aplikace a vydávání do App Store. Alex: architektura backendu, datový model a servery.</p>
+        <p class="who">Dávid: produkt, UX, aplikace, vydávání do App Store a od přepisu v roce 2026 i backend, postavený s Claude Code. Alex: původní architektura backendu, datový model, servery a infrastruktura.</p>
       </div>
       <div>
         <p class="decision">Web a mobilní aplikace počítají podle stejných pravidel, každá ve svém programovacím jazyce. Aby se nerozešly, skript při každé změně ověří, že pravidlo sedí na obou platformách, a vede seznam míst, kde se zatím liší. Trenér proto vidí na webu i v telefonu stejná čísla.</p>
         <div class="links">
+          <a href="work/rast-rewrite/">Jak jsme ho přestavěli →</a>
           <a href="https://rast.health">rast.health ↗</a>
           <a href="https://apps.apple.com/cz/app/rast-health/id6760026736">App Store ↗</a>
         </div>
@@ -94,14 +96,27 @@
         <div class="links"><a href="https://praguecocktailweek.cz">praguecocktailweek.cz ↗</a></div>
       </div>
     </article>
+
+    <p class="label sites-label">Weby</p>
+    <ul class="case-more" aria-label="Weby">
+      <li><a href="https://rast.health"><small>rast.health ↗</small>Web Rast Health ve třech jazycích, se stránkami o ochraně soukromí</a></li>
+      <li><a href="../"><small>Dávidův web →</small>Osobní web v češtině a angličtině, s případovými studiemi</a></li>
+    </ul>
+
+    <p class="label sites-label">Jak pracujeme v praxi</p>
+    <ul class="case-more three" aria-label="Jak pracujeme v praxi">
+      <li><a href="work/rast-rewrite/"><small>Případová studie · Rast</small>Přepis Rastu: jednodušší, ne větší</a></li>
+      <li><a href="work/pricing/"><small>Jak počítáme cenu</small>Od vašeho e-mailu k nabídce s cenovým rozpětím</a></li>
+      <li><a href="work/verify-ui/"><small>Jak testujeme</small>„Hotovo“ potřebuje důkaz: každá změna ověřená ve skutečném prohlížeči</a></li>
+    </ul>
   </div>
 </section>
 
 <section id="tym" class="team" aria-labelledby="tym-h">
   <div class="wrap">
     <p class="label"><b>02</b> Kdo jsme</p>
-    <h2 id="tym-h">Dva lidé, každý za svou půlku</h2>
-    <p class="lede">Rozdělení je jasné od začátku. Víte, kdo za co odpovídá, a nic nepropadne mezi dvěma firmami.</p>
+    <h2 id="tym-h">Dva vývojáři, každý se svou specializací</h2>
+    <p class="lede">Každý z nás zvládne celou aplikaci, od obrazovky po server. Každý ale vede svůj obor, takže víte, kdo za co odpovídá, a nic nepropadne mezi dvěma firmami.</p>
     <div class="duo">
       <article class="person">
         <div class="person-head">
@@ -169,6 +184,7 @@
       <li>Stavíme po fázích. Každou si otestujete a schválíte, teprve potom fakturujeme.</li>
       <li>Na konci dostanete, co vám vyhovuje: kód, účty a přístupy na vaše jméno, nebo aplikaci v provozu s návodem.</li>
     </ol>
+    <div class="links"><a href="how-we-work/">Jak pracujeme s AI agenty →</a></div>
   </div>
 </section>
 

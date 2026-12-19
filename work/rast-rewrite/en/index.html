@@ -16,7 +16,7 @@
 <link rel="preload" href="../../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../../assets/style.css?v=7">
 <link rel="stylesheet" href="../../../assets/me.css?v=4">
-<link rel="stylesheet" href="../../../assets/case.css?v=4">
+<link rel="stylesheet" href="../../../assets/case.css?v=6">
 <meta name="theme-color" content="#0b0c0f">
 </head>
 <body>
@@ -138,7 +138,7 @@
     <h2 id="simpler-h">Fewer states, fewer rules, fewer parts.</h2>
     <ul class="bento">
       <li><span class="tag">Sign-in</span><b>A code by email</b><span>Passwordless sign-in with a one-time code. The separate login server, its database, passwords and the reset flow all went.</span></li>
-      <li><span class="tag">Statistics</span><b>Computed on the phone</b><span>The phone already holds the workouts, so it does the maths. Six server endpoints went away.</span></li>
+      <li><span class="tag">Sync errors</span><b>Only two cases left</b><span>Most of the code that sorted sync failures into categories went. What's left: offline, so try again later, or the server said no.</span></li>
       <li><span class="tag">Coaching</span><b>Seven states down to three</b><span>A coach adds a client by name and starts planning straight away. If that person later signs in with the same email, the record becomes theirs.</span></li>
       <li><span class="tag">Offline sync</span><b>A few fixed rules</b><span>One writer per record. The server sets the time, not the phone. Deleted stays deleted. A finished workout always beats a scheduled one, so it is never lost.</span></li>
     </ul>

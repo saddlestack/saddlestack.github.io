@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rast · apps from the brief to the servers</title>
-<meta name="description" content="Rast is a two-person studio. Dávid designs and builds apps, Alex runs the backend and servers. Mobile apps, web apps and websites, backend included.">
+<meta name="description" content="Rast is a two-person studio. We both build, from the screen to the server: Dávid specialises in product and the apps, Alex in the backend and servers. Mobile apps, web apps and websites.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rast · apps from the brief to the servers">
-<meta property="og:description" content="Rast is a two-person studio. Dávid designs and builds apps, Alex runs the backend and servers. Mobile apps, web apps and websites, backend included.">
+<meta property="og:description" content="Rast is a two-person studio. We both build, from the screen to the server: Dávid specialises in product and the apps, Alex in the backend and servers. Mobile apps, web apps and websites.">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://saddlestack.github.io/img/og-studio.png">
 <link rel="icon" href="../../assets/favicon-studio.svg" type="image/svg+xml">
@@ -16,6 +16,7 @@
 <link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/style.css?v=7">
 <link rel="stylesheet" href="../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
 <meta name="theme-color" content="#0b0c0f">
 <script>if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion');</script>
 <script src="../../assets/motion.js?v=6" defer></script>
@@ -39,7 +40,7 @@
   <div class="hero-copy">
     <p class="label">Two-person studio · Prague</p>
     <h1 class="split"><span class="l1">From screen</span> <span class="l2">to server<i>.</i></span></h1>
-    <p class="sub">There are two of us. Dávid designs and builds the apps, Alex runs the backend and servers. Nothing gets handed between vendors, and you talk to the people who do the work.</p>
+    <p class="sub">There are two of us, and we both build, from the screen to the server. Dávid specialises in product, design and the apps, Alex in the backend, data and servers. Nothing gets handed between vendors, and you talk to the people who do the work.</p>
     <div class="actions">
       <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Project%20enquiry%20for%20Rast">Email us <span class="arrow" aria-hidden="true">→</span></a>
       <a class="button ghost" href="#projects">See our work</a>
@@ -52,7 +53,7 @@
       <div class="plate p-api" style="--k:2"><span class="tag">API</span><ul class="rows"><li><b>GET</b> /plans</li><li><b>GET</b> /clients</li><li><b>GET</b> /progress</li><li><b>POST</b> /sign-in</li></ul></div>
       <div class="plate p-app" style="--k:3"><img src="../../img/rast/plan.jpg" width="600" height="1300" alt="" fetchpriority="high"><span class="tag">app · iOS + web</span></div>
     </div>
-    <ul class="owners"><li class="d">Dávid: the app, web and App Store</li><li class="a">Alex: API, data and servers</li></ul>
+    <ul class="owners"><li class="d">Dávid leads: the app, web and App Store</li><li class="a">Alex leads: API, data and servers</li></ul>
   </div>
 </div>
 
@@ -66,11 +67,12 @@
         <p class="meta">since 2022 · iOS and web · our own product</p>
         <h3>Rast Health</h3>
         <p>An app for personal trainers. Trainers plan workouts, manage clients and track their progress. Clients see their plan on their phone and log what they did. It's on the App Store, currently in beta.</p>
-        <p class="who">Dávid: product, UX, architecture of the client apps, the web app, App Store releases. Alex: backend architecture, the data model and the servers.</p>
+        <p class="who">Dávid: product, UX, the apps, App Store releases and, since the 2026 rewrite, the backend, built with Claude Code. Alex: the original backend architecture, the data model, the servers and infrastructure.</p>
       </div>
       <div>
         <p class="decision">The web app and the mobile app follow the same rules, each in its own programming language. To keep them in step, a script checks every change against both and keeps a list of the places where they still differ. So a trainer sees the same numbers on the web and on the phone.</p>
         <div class="links">
+          <a href="../work/rast-rewrite/en/">How we rebuilt it →</a>
           <a href="https://rast.health">rast.health ↗</a>
           <a href="https://apps.apple.com/cz/app/rast-health/id6760026736">App Store ↗</a>
         </div>
@@ -94,14 +96,27 @@
         <div class="links"><a href="https://praguecocktailweek.cz">praguecocktailweek.cz ↗</a></div>
       </div>
     </article>
+
+    <p class="label sites-label">Websites</p>
+    <ul class="case-more" aria-label="Websites">
+      <li><a href="https://rast.health"><small>rast.health ↗</small>The Rast Health website, in three languages, with its privacy pages</a></li>
+      <li><a href="../../en/"><small>Dávid's site →</small>A personal site in Czech and English, with case studies</a></li>
+    </ul>
+
+    <p class="label sites-label">How we work, in practice</p>
+    <ul class="case-more three" aria-label="How we work, in practice">
+      <li><a href="../work/rast-rewrite/en/"><small>Case study · Rast</small>Rewriting Rast: simpler, not bigger</a></li>
+      <li><a href="../work/pricing/en/"><small>How we price</small>From your email to an offer with a price range</a></li>
+      <li><a href="../work/verify-ui/en/"><small>How we test</small>"Done" needs evidence: every change checked in a real browser</a></li>
+    </ul>
   </div>
 </section>
 
 <section id="team" class="team" aria-labelledby="team-h">
   <div class="wrap">
     <p class="label"><b>02</b> Who we are</p>
-    <h2 id="team-h">Two people, each owning their half</h2>
-    <p class="lede">The split is clear from day one. You know who answers for what, and nothing falls through the gap between two companies.</p>
+    <h2 id="team-h">Two builders, each with a speciality</h2>
+    <p class="lede">Either of us can work across the whole app, from the screen to the server. Each of us leads one field, so you always know who answers for what, and nothing falls through the gap between two companies.</p>
     <div class="duo">
       <article class="person">
         <div class="person-head">
@@ -169,6 +184,7 @@
       <li>We build in phases. You test each one and approve it before we invoice.</li>
       <li>At the end you get what suits you: the code, accounts and access in your name, or the app running with a user manual.</li>
     </ol>
+    <div class="links"><a href="../how-we-work/en/">How we work with AI agents →</a></div>
   </div>
 </section>
 

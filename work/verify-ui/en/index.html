@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>"Done" needs evidence: a UI check for AI agents · Dávid Michal Bulko</title>
+<meta name="description" content="Write-up: the harness I built so coding agents have to prove a web change works. A checklist written before the code, a real browser, evidence for every item, and a third status: blocked is not a pass.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="&quot;Done&quot; needs evidence: a UI check for AI agents">
+<meta property="og:description" content="A checklist written before the code, a real browser, evidence for every item. Blocked is not a pass.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/verify-ui/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/verify-ui/en/">
+<link rel="preload" href="../../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../../assets/case.css?v=6">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../../en/">Dávid Michal Bulko</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="../../../en/#projects">Projects</a>
+    <a href="../../../studio/en/">Studio</a>
+    <a href="../../../en/#contact">Contact</a>
+    <a href="../" hreflang="cs" lang="cs">CZ</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../../en/#projects">← All projects</a>
+    <p class="label">Write-up · Rast test harness</p>
+    <h1><span class="l1">"Done"</span> <span class="l2">needs evidence<i>.</i></span></h1>
+    <p class="sub">Coding agents like to say a change works. I built a harness so they have to show it: it opens the web app in a real browser, runs a checklist written before the code, and keeps a screenshot or a recorded request for every item.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Author</span></li>
+      <li><b>When</b><span>Since August 2026</span></li>
+      <li><b>Stack</b><span>Playwright, Node, a mock API</span></li>
+      <li><b>Used by</b><span>Claude Code, on Rast</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="In numbers">
+  <div class="wrap"><ul>
+    <li><b>37</b><span>checklists so far, kept as the regression suite</span></li>
+    <li><b>3</b><span>results per item: pass, fail or blocked</span></li>
+    <li><b>1</b><span>command, which starts the app, the browser and the report</span></li>
+    <li><b>0</b><span>passes without a screenshot or a recorded check behind them</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> The problem</p>
+    <h2 id="problem-h">"Verified" can mean many things.</h2>
+    <div class="case-body">
+      <p>An agent finishes a change and reports it works. But the app may not have started properly. The screen may show an empty list because the mock data wasn't ready yet. Or the check may look at the wrong element and pass anyway.</p>
+      <p>A green report from a half-started app is worse than no report. So the harness stops at the first broken precondition and says what broke.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> How it works</p>
+    <h2 id="how-h">The checklist comes before the code.</h2>
+    <div class="log" role="img" aria-label="How one verification run works, in five steps">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · verify-ui</span></div>
+      <ol>
+        <li><b>checklist</b><span>One line per behaviour you can see, with the exact page and action. <em>"The editor works" is not an item.</em></span></li>
+        <li><b>boot</b><span>A free port, a fresh browser, the mock API confirmed ready. <em>Anything missing stops the run with its cause.</em></span></li>
+        <li><b>run</b><span>Each item opens its page directly and does its action.</span></li>
+        <li><b>evidence</b><span>A screenshot, a check on the page, or the request that went to the server.</span></li>
+        <li><b>report</b><span>A table: item, page, evidence, result. <em class="ok">✓ the agent passes it on as it is</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="status-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Three results</p>
+    <h2 id="status-h">Blocked is not a pass.</h2>
+    <div class="case-body">
+      <p>Most test tools know pass and fail. This one has a third result for things that can't be checked yet, such as a screen that exists only in the mobile app. Anything other than a pass makes the run fail, so "we couldn't check this" can never read as "this works".</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Result</th><th>When</th><th>What the agent must do</th></tr></thead>
+        <tbody>
+          <tr><td>Pass</td><td>Evidence shows the behaviour</td><td>Report it with the evidence</td></tr>
+          <tr><td>Fail</td><td>Evidence shows something else; a screenshot of the failure is saved</td><td>Find the layer that produced the wrong value before changing anything</td></tr>
+          <tr><td>Blocked</td><td>The behaviour can't be observed yet</td><td>Say so, with the reason. Never count it as done</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="round-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> Test rounds</p>
+    <h2 id="round-h">I dictate a test round once. It runs every time after.</h2>
+    <div class="case-body">
+      <p>When I test the app by hand, I dictate what I found. A skill turns that batch into a checklist: one check per item, in my order, with my numbering, never merged or reworded. It shows me the list once, then runs it.</p>
+      <p>Items on mobile-only screens go in as blocked, so they show in the report instead of quietly disappearing. The run isn't finished until the report has as many rows as I gave items.</p>
+    </div>
+    <p class="decision">Two traps the rules now prevent. The mock API forgets its data on reload, so a reload can't prove that a save worked: the check looks at the request that went out. And a search across the whole page once matched an unrelated control and reported a false failure, so every check now looks only at the element under test.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> Where it stands</p>
+    <h2 id="now-h">In use on Rast since August 2026.</h2>
+    <div class="case-body">
+      <p>The harness and the skills live in the Rast repository, which is private. I'm happy to walk through it in a call or share it in a hiring process.</p>
+      <p class="muted">What this shows about how I work:</p>
+    </div>
+    <ul class="shows">
+      <li>Writing what "done" means before the work starts.</li>
+      <li>Treating "couldn't check" as a result of its own.</li>
+      <li>Turning manual testing into checks that run again for free.</li>
+      <li>Letting AI agents build, but not mark their own work as done.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=verify-ui">Email me <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../../en/#projects">All projects</a>
+    </div>
+    <ul class="case-more" aria-label="More case studies">
+      <li><a href="../../rast-rewrite/en/"><small>Case study</small>Rewriting Rast: simpler, not bigger</a></li>
+      <li><a href="../../bridge-inspection/en/"><small>Case study</small>Drone bridge inspection</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../../en/">Dávid Michal Bulko</a> · <a href="../../../studio/en/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · Company ID (IČO) 30227259</p>
+    <p>Uralská 689/7, 160 00 Prague 6, Czech Republic</p>
+    <p>Registered sole trader in the Czech Republic.</p>
+  </div>
+</footer>
+
+</body>
+</html>

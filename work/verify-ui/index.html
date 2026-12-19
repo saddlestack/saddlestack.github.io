@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="cs" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>„Hotovo“ potřebuje důkaz: kontrola UI pro AI agenty · Dávid Michal Bulko</title>
+<meta name="description" content="Popis nástroje, který jsem postavil, aby AI agenti museli dokázat, že změna na webu funguje. Kontrolní seznam napsaný před kódem, skutečný prohlížeč, důkaz u každé položky a třetí výsledek: zablokováno není úspěch.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="„Hotovo“ potřebuje důkaz: kontrola UI pro AI agenty">
+<meta property="og:description" content="Kontrolní seznam napsaný před kódem, skutečný prohlížeč, důkaz u každé položky. Zablokováno není úspěch.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/verify-ui/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/verify-ui/en/">
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../">Dávid Michal Bulko</a>
+  <nav aria-label="Hlavní">
+    <a class="hide-sm" href="../../#projekty">Projekty</a>
+    <a href="../../studio/">Studio</a>
+    <a href="../../#kontakt">Kontakt</a>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../#projekty">← Všechny projekty</a>
+    <p class="label">Popis · testovací nástroj Rastu</p>
+    <h1><span class="l1">„Hotovo“</span> <span class="l2">potřebuje důkaz<i>.</i></span></h1>
+    <p class="sub">AI agenti rádi hlásí, že změna funguje. Postavil jsem nástroj, díky kterému to musí ukázat: otevře webovou aplikaci ve skutečném prohlížeči, projde kontrolní seznam napsaný před kódem a u každé položky uloží snímek obrazovky nebo zaznamenaný požadavek.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Autor</span></li>
+      <li><b>Kdy</b><span>Od srpna 2026</span></li>
+      <li><b>Technologie</b><span>Playwright, Node, simulované API</span></li>
+      <li><b>Používá ho</b><span>Claude Code, na Rastu</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="V číslech">
+  <div class="wrap"><ul>
+    <li><b>37</b><span>kontrolních seznamů zatím, slouží jako regresní testy</span></li>
+    <li><b>3</b><span>výsledky každé položky: prošlo, selhalo, zablokováno</span></li>
+    <li><b>1</b><span>příkaz, který spustí aplikaci, prohlížeč i zprávu</span></li>
+    <li><b>0</b><span>úspěchů bez snímku obrazovky nebo zaznamenané kontroly</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> Problém</p>
+    <h2 id="problem-h">„Ověřeno“ může znamenat leccos.</h2>
+    <div class="case-body">
+      <p>Agent dokončí změnu a nahlásí, že funguje. Jenže aplikace se možná nespustila pořádně. Obrazovka možná ukazuje prázdný seznam, protože simulovaná data ještě nebyla připravená. Nebo se kontrola dívala na špatný prvek a prošla i tak.</p>
+      <p>Zelená zpráva z napůl spuštěné aplikace je horší než žádná. Nástroj proto zastaví u první nesplněné podmínky a řekne, co se rozbilo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Jak funguje</p>
+    <h2 id="how-h">Kontrolní seznam vzniká před kódem.</h2>
+    <div class="log" role="img" aria-label="Jak probíhá jedno ověření, v pěti krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast · verify-ui</span></div>
+      <ol>
+        <li><b>seznam</b><span>Jeden řádek na každé chování, které jde vidět, s přesnou stránkou a akcí. <em>„Editor funguje“ není položka.</em></span></li>
+        <li><b>start</b><span>Volný port, čistý prohlížeč, potvrzené simulované API. <em>Co chybí, zastaví běh i s příčinou.</em></span></li>
+        <li><b>běh</b><span>Každá položka otevře svou stránku přímo a provede akci.</span></li>
+        <li><b>důkaz</b><span>Snímek obrazovky, kontrola na stránce, nebo požadavek, který odešel na server.</span></li>
+        <li><b>zpráva</b><span>Tabulka: položka, stránka, důkaz, výsledek. <em class="ok">✓ agent ji předá, jak je</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="status-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Tři výsledky</p>
+    <h2 id="status-h">Zablokováno není úspěch.</h2>
+    <div class="case-body">
+      <p>Většina testovacích nástrojů zná prošlo a selhalo. Tenhle má třetí výsledek pro to, co zatím ověřit nejde, třeba obrazovku, která existuje jen v mobilní aplikaci. Cokoli jiného než úspěch shodí celý běh, takže „nešlo to ověřit“ se nikdy nedá přečíst jako „funguje to“.</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Výsledek</th><th>Kdy</th><th>Co musí agent udělat</th></tr></thead>
+        <tbody>
+          <tr><td>Prošlo</td><td>Důkaz chování ukazuje</td><td>Nahlásit to i s důkazem</td></tr>
+          <tr><td>Selhalo</td><td>Důkaz ukazuje něco jiného; uloží se snímek chyby</td><td>Najít vrstvu, která špatnou hodnotu vytvořila, dřív než cokoli změní</td></tr>
+          <tr><td>Zablokováno</td><td>Chování zatím nejde pozorovat</td><td>Říct to i s důvodem. Nikdy to nepočítat jako hotové</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="round-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> Testovací kola</p>
+    <h2 id="round-h">Testovací kolo nadiktuju jednou. Pak běží pokaždé.</h2>
+    <div class="case-body">
+      <p>Když aplikaci testuju ručně, nadiktuju, co jsem našel. Skill z toho udělá kontrolní seznam: jedna kontrola na položku, v mém pořadí a s mým číslováním, nic nesloučí ani nepřeformuluje. Jednou mi seznam ukáže a pak ho spustí.</p>
+      <p>Položky z obrazovek, které má jen mobilní aplikace, dostanou výsledek zablokováno, takže ve zprávě zůstanou a potichu nezmizí. Běh není hotový, dokud zpráva nemá tolik řádků, kolik jsem dal položek.</p>
+    </div>
+    <p class="decision">Dvě pasti, kterým teď pravidla brání. Simulované API po obnovení stránky zapomene data, takže obnovení nedokáže, že se uložení povedlo: kontrola se dívá na požadavek, který odešel. A hledání textu na celé stránce jednou trefilo nesouvisející ovládací prvek a nahlásilo falešnou chybu, takže každá kontrola se teď dívá jen na prvek, který testuje.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="now-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> Kde to je teď</p>
+    <h2 id="now-h">Na Rastu v provozu od srpna 2026.</h2>
+    <div class="case-body">
+      <p>Nástroj i skilly jsou v repozitáři Rastu, který je neveřejný. Rád ho projdu na hovoru nebo zpřístupním ve výběrovém řízení.</p>
+      <p class="muted">Co to ukazuje o tom, jak pracuju:</p>
+    </div>
+    <ul class="shows">
+      <li>Sepsat, co znamená „hotovo“, dřív než práce začne.</li>
+      <li>Brát „nešlo ověřit“ jako samostatný výsledek.</li>
+      <li>Z ručního testování udělat kontroly, které běží znovu zadarmo.</li>
+      <li>Nechat AI agenty stavět, ale ne prohlašovat vlastní práci za hotovou.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=verify-ui">Napište mi <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../#projekty">Všechny projekty</a>
+    </div>
+    <ul class="case-more" aria-label="Další případové studie">
+      <li><a href="../rast-rewrite/"><small>Případová studie</small>Přepis Rastu: jednodušší, ne větší</a></li>
+      <li><a href="../bridge-inspection/"><small>Případová studie</small>Kontrola mostů dronem</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../">Dávid Michal Bulko</a> · <a href="../../studio/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · IČO 30227259</p>
+    <p>Uralská 689/7, 160 00 Praha 6</p>
+    <p>Podnikatel zapsaný v živnostenském rejstříku.</p>
+  </div>
+</footer>
+
+</body>
+</html>

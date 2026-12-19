@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="cs" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak pracujeme s AI agenty · Rast studio</title>
+<meta name="description" content="Většinu práce za nás stavějí AI agenti. Tady jsou pravidla, podle kterých pracují: plán před kódem, nezávislý kontrolor u každého kroku, schvalují a slučují lidé a vaše data nikdy nejdou do AI nástroje.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jak pracujeme s AI agenty · Rast studio">
+<meta property="og:description" content="Plán před kódem, nezávislý kontrolor u každého kroku, schvalují lidé a vaše data nikdy nejdou do AI nástroje.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:image" content="https://saddlestack.github.io/img/og-studio.png">
+<link rel="icon" href="../../assets/favicon-studio.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/studio/how-we-work/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/studio/how-we-work/en/">
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../assets/case.css?v=6">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name wordmark" href="../">Rast<span>studio</span></a>
+  <nav aria-label="Hlavní">
+    <a href="../#projekty">Projekty</a>
+    <a href="../#tym">Tým</a>
+    <a href="../#kontakt">Kontakt</a>
+    <a href="en/" hreflang="en" lang="en">EN</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../#jak">← Rast studio</a>
+    <p class="label">Jak pracujeme</p>
+    <h1><span class="l1">Stavějí AI agenti.</span> <span class="l2">Schvalují lidé<i>.</i></span></h1>
+    <p class="sub">Většinu práce za nás stavějí AI agenti. Proto pracují podle sepsaných pravidel. Pravidla jsou přímo v repozitáři projektu a agenti se jimi musí řídit.</p>
+    <ul class="case-facts">
+      <li><b>Agenti</b><span>Claude Code, Codex</span></li>
+      <li><b>Schvaluje</b><span>Vždy jeden z nás</span></li>
+      <li><b>Kontroluje</b><span>Nezávislý AI kontrolor, pak my</span></li>
+      <li><b>Vaše data</b><span>Nikdy v AI nástroji</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="case-sec" aria-labelledby="plan-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> Plán před kódem</p>
+    <h2 id="plan-h">Bez schváleného plánu se nic nestaví.</h2>
+    <div class="case-body">
+      <p>Každá práce začíná sepsaným plánem: co znamená „hotovo“, které kontroly to dokážou a co do práce nepatří. Jeden z nás plán schválí dřív, než vznikne jakýkoli kód. Plán pokrývá jednu práci. Jeho schválení neschvaluje tu další.</p>
+      <p>Některé otázky patří vám, ne nám: platby, vracení peněz, soukromí, kdo co smí vidět. Dokud je některá otevřená, práce, které se týká, stojí a otázka jde k vám. Agenti odpověď nikdy nehádají.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="review-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Každý krok má kontrolu</p>
+    <h2 id="review-h">Kontrolor, který u práce nebyl.</h2>
+    <div class="case-body">
+      <p>Po každém kroku agent sepíše krátkou zprávu a spustí kontrolory. Každý kontrolor dostane jen plán a změnu, ne konverzaci, ve které vznikla. Nedá se ukecat, aby souhlasil.</p>
+    </div>
+    <div class="log" role="img" aria-label="Jak jedna práce prochází od plánu po sloučení, v sedmi krocích">
+      <div class="log-bar"><i></i><i></i><i></i><span>rast studio · jedna práce</span></div>
+      <ol>
+        <li><b>plán</b><span>Agent napíše plán. Nezávislý kontrolor ho projde. <em>Schválí ho jeden z nás.</em></span></li>
+        <li><b>stavba</b><span>Agent postaví jeden krok a spustí testy.</span></li>
+        <li><b>ověření</b><span>Nezávislý kontrolor porovná krok s plánem.</span></li>
+        <li><b>review</b><span>Nezávislý kontrolor kódu projde změnu. <em>Přihlášení, platby a osobní údaje navíc projdou bezpečnostní kontrolou.</em></span></li>
+        <li><b>oprava</b><span>Blokující nálezy se opraví, nejvýš dvakrát. <em>Pak rozhodne jeden z nás.</em></span></li>
+        <li><b>test</b><span>Jeden z nás build otestuje na skutečném zařízení nebo v prohlížeči.</span></li>
+        <li><b>sloučení</b><span>Projdou automatické kontroly, jeden z nás změnu zkontroluje a sloučí. <em class="ok">✓ nikdy ne agent</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="who-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> Kdo co dělá</p>
+    <h2 id="who-h">Agenti práci dělají. Nepodepisují ji.</h2>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Kdo</th><th>Dělá</th><th>Nikdy nedělá</th></tr></thead>
+        <tbody>
+          <tr><td>Dávid a Alex</td><td>Schvalují plány, rozhodují, testují, kontrolují a slučují změny, drží hesla a klíče, vydávají, mluví s vámi</td><td>—</td></tr>
+          <tr><td>Agent, který staví</td><td>Píše plán, staví, spouští kontroly a kontrolory, píše zprávu o kroku</td><td>Neschvaluje, neslučuje, nevydává, nic vám neposílá, nerozhoduje</td></tr>
+          <tr><td>Kontroloři</td><td>Čtou plán a změnu, píšou zprávu</td><td>Nemění kód, nečtou konverzaci</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="data-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> Vaše data</p>
+    <h2 id="data-h">Co do AI nástroje nikdy nejde.</h2>
+    <ul class="bento">
+      <li><span class="tag">Nástroje</span><b>Jen nástroje, které jsme schválili</b><span>Kód smí vidět jen AI nástroje ze seznamu projektu. Přidat další jde jen s naším výslovným souhlasem.</span></li>
+      <li><span class="tag">Tajemství</span><b>Žádné klíče, žádná hesla</b><span>Hesla, klíče, tokeny a produkční nastavení nejdou do žádného promptu.</span></li>
+      <li><span class="tag">Lidé</span><b>Žádné skutečné osobní údaje</b><span>Žádná produkční data a žádné údaje o vašich zákaznících. Testy používají vymyšlená data.</span></li>
+      <li><span class="tag">Když si nejsme jistí</span><b>Nejdřív to projdeme sami</b><span>Pokud by soubor mohl obsahovat skutečná data, projdeme ho ručně dřív, než ho uvidí jakýkoli AI nástroj.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="done-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> Co znamená „hotovo“</p>
+    <h2 id="done-h">Hotovo znamená ověřeno, s důkazem.</h2>
+    <div class="case-body">
+      <p>Krok je hotový, když je u něj zpráva o kroku i zprávy kontrolorů a žádný blokující nález nezůstal otevřený. Skript otevře každou změněnou obrazovku ve skutečném prohlížeči. Pokud něco ověřit nedokáže, počítá se to jako chyba, ne jako úspěch. <a href="../work/verify-ui/">Jak kontrola funguje</a>.</p>
+      <p>Než vám řekneme, že něco funguje, sami to otestujeme. Pokud jsme něco otestovat nemohli, řekneme vám co a proč.</p>
+      <p class="muted">Stejně pečlivě vzniká i nabídka. Ukázka od vašeho prvního e-mailu k ceně i s nejistotou je <a href="../work/pricing/">tady</a>.</p>
+    </div>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Popt%C3%A1vka%20pro%20Rast">Napište nám <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../">Zpět na studio</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../">Dávid Michal Bulko</a> · <a href="../">Rast studio</a></p>
+    <p>Rast je společný název, pod kterým pracují Dávid a Alex. Není to firma.</p>
+    <p>Stránku provozuje Dávid Michal Bulko · IČO 30227259 · Uralská 689/7, 160 00 Praha 6</p>
+    <p>Podnikatel zapsaný v živnostenském rejstříku.</p>
+  </div>
+</footer>
+
+</body>
+</html>

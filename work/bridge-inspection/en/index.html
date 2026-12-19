@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en" class="me">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone bridge inspection: what the AI should not promise · Dávid Michal Bulko</title>
+<meta name="description" content="Case study: a platform plan for AI defect detection in drone photos of bridges. The research changed my answer: the AI sorts the photos, engineers decide, and the first slice has no AI at all.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Drone bridge inspection: what the AI should not promise">
+<meta property="og:description" content="A platform plan where the research changed the answer: the AI sorts the photos, engineers decide.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://saddlestack.github.io/img/og.png">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="cs" href="https://saddlestack.github.io/work/bridge-inspection/">
+<link rel="alternate" hreflang="en" href="https://saddlestack.github.io/work/bridge-inspection/en/">
+<link rel="preload" href="../../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css?v=7">
+<link rel="stylesheet" href="../../../assets/me.css?v=4">
+<link rel="stylesheet" href="../../../assets/case.css?v=6">
+<meta name="theme-color" content="#0b0c0f">
+</head>
+<body>
+
+
+<header class="wrap top">
+  <a class="name" href="../../../en/">Dávid Michal Bulko</a>
+  <nav aria-label="Main">
+    <a class="hide-sm" href="../../../en/#projects">Projects</a>
+    <a href="../../../studio/en/">Studio</a>
+    <a href="../../../en/#contact">Contact</a>
+    <a href="../" hreflang="cs" lang="cs">CZ</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="wrap case-hero">
+  <div class="hero-copy">
+    <a class="back" href="../../../en/#projects">← All projects</a>
+    <p class="label">Case study · Home assignment</p>
+    <h1><span class="l1">Drone bridge inspection:</span> <span class="l2">what the AI should not promise<i>.</i></span></h1>
+    <p class="sub">A home assignment for a technical project lead role: plan a platform that finds defects in drone photos of bridges. I researched the domain before designing anything, and the research changed my answer.</p>
+    <ul class="case-facts">
+      <li><b>Role</b><span>Technical project lead (assignment)</span></li>
+      <li><b>When</b><span>Aug to Sep 2026, 9 days</span></li>
+      <li><b>Output</b><span>31 pages, plus appendices</span></li>
+      <li><b>Method</b><span>AI-assisted research, figures checked by hand</span></li>
+    </ul>
+  </div>
+</div>
+
+<section class="numbers" aria-label="In numbers">
+  <div class="wrap"><ul>
+    <li><b>39</b><span>numbered references, every key figure traced to its source</span></li>
+    <li><b>~375</b><span>man-days for the first phase, range 320 to 470</span></li>
+    <li><b>8</b><span>weeks to the first slice, which uses no AI at all</span></li>
+    <li><b>5</b><span>architecture decisions, each with its downside</span></li>
+  </ul></div>
+</section>
+
+<section class="case-sec" aria-labelledby="brief-h">
+  <div class="wrap">
+    <p class="label"><b>01</b> The brief</p>
+    <h2 id="brief-h">AI that finds cracks, rust and spalling.</h2>
+    <div class="case-body">
+      <p>Bridge inspections are slow, dangerous and depend on one person's eye. The brief: drones take thousands of high-resolution photos, an AI detects and classifies the defects, and engineers review the findings on a dashboard and export the compliance report. Start with an MVP for a regional transport department, then grow into an enterprise platform.</p>
+      <p>Six questions to answer: roadmap, architecture, the AI process, an estimate in man-days, the team, and the three biggest risks.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="research-h">
+  <div class="wrap">
+    <p class="label"><b>02</b> Research first</p>
+    <h2 id="research-h">Three facts decided the shape before any design.</h2>
+    <ul class="bento">
+      <li><span class="tag">The law</span><b>A drone may help, not replace</b><span>US federal guidance says technology may "supplement but not supplant" inspectors. Some checks are by hand, and a qualified inspector must be on site.</span></li>
+      <li><span class="tag">The camera</span><b>Fine cracks are too small to see</b><span>At a safe 3 m, one pixel covers about 1.3 mm of concrete. The crack width inspectors must report is 0.1 mm, about 13 times smaller.</span></li>
+      <li><span class="tag">The market</span><b>The record systems ignore images</b><span>Agencies already run bridge management systems. From their public material, none of them analyses drone imagery. That gap is the product.</span></li>
+      <li><span class="tag">The cost</span><b>The drone moves the work</b><span>It saves field time and adds office time: someone has to look at 675 photos on a routine bridge and up to 4,000 on a large one.</span></li>
+    </ul>
+    <p class="decision">I started with two claims. The first held: the product is the signed inspection record, not a detector. The second failed: I had assumed training data was the limit. The research showed the AI itself is the weak point on real bridge photos, and the law caps its value anyway. I changed the plan instead of bending the evidence.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="ranker-h">
+  <div class="wrap">
+    <p class="label"><b>03</b> The key decision</p>
+    <h2 id="ranker-h">The AI sorts the photos. The engineer decides.</h2>
+    <div class="case-body">
+      <p>Published results on real inspection photos are weak: 24.2% mAP on the largest public dataset, 32% exact match on real bridges. A contract that promises a detection rate would be a promise we can't keep.</p>
+      <p>So the AI ranks the photos: the ones most likely to show a defect come first. That is a much easier job, and it is what the customer actually buys: an engineer who sees everything that matters without the extra office hours. We would commit to reviewer throughput, and say so in the first sales meeting, not the last.</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Decision</th><th>Why</th><th>What it costs</th></tr></thead>
+        <tbody>
+          <tr><td>The AI ranks, it doesn't detect</td><td>Ranking is achievable and measurable</td><td>Clients will ask for an accuracy number</td></tr>
+          <tr><td>Severity computed by rule</td><td>Grades are thresholds on measured size; rules are auditable and change without retraining</td><td>Needs a measurement step</td></tr>
+          <tr><td>No automatic defect location</td><td>GPS is weak under the deck, exactly where the defects are</td><td>More clicks for the reviewer</td></tr>
+          <tr><td>Train only on data we may use commercially</td><td>A model can't be un-trained; one bad dataset means starting again</td><td>Smaller training set</td></tr>
+          <tr><td>Buy flight and 3D mapping</td><td>Mature products exist; building them is a separate company</td><td>Capture quality is out of our hands</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="slice-h">
+  <div class="wrap">
+    <p class="label"><b>04</b> The MVP</p>
+    <h2 id="slice-h">The first slice has no AI in it.</h2>
+    <div class="case-body">
+      <p>Four months is too long to find out whether inspectors will use the tool at all. So the first eight weeks build a slice that is useful on its own, with a simple sort order instead of a model. If inspectors won't adopt an image-review tool, no model will rescue the product, and it is better to learn that in week 8 than in month 4.</p>
+    </div>
+    <div class="log" role="img" aria-label="The first slice of the MVP, in five steps">
+      <div class="log-bar"><i></i><i></i><i></i><span>slice 1 · ~8 weeks</span></div>
+      <ol>
+        <li><b>ingest</b><span>Upload 40 to 150 GB per bridge. Resumes after a dropped connection, skips what already arrived.</span></li>
+        <li><b>blur</b><span>Faces and number plates are blurred before anyone can open a photo. <em>A legal precondition, cheap now, ruinous to add later.</em></span></li>
+        <li><b>quality</b><span>Blurred or badly exposed photos are rejected, while the crew can still fly again.</span></li>
+        <li><b>review</b><span>The engineer works through the photos and attaches each finding to a part of the bridge.</span></li>
+        <li><b>export</b><span>A file in the federal format and one for the agency's own system. <em class="ok">✓ go / no-go gate</em></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="est-h">
+  <div class="wrap">
+    <p class="label"><b>05</b> The estimate</p>
+    <h2 id="est-h">Crude on purpose, with the reasoning shown.</h2>
+    <div class="case-body">
+      <p>The questions that move the number most were unanswered, so a precise-looking figure would have been false precision. I sized each deliverable S, M or L, then multiplied: analysis, build and testing take about the same, except the AI work, where experimenting is the testing.</p>
+    </div>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Block</th><th class="n">Build MD</th><th class="n">×</th><th class="n">Total MD</th></tr></thead>
+        <tbody>
+          <tr><td>Foundations</td><td class="n">20</td><td class="n">3</td><td class="n">60</td></tr>
+          <tr><td>Get the data in</td><td class="n">18</td><td class="n">3</td><td class="n">54</td></tr>
+          <tr><td>The AI</td><td class="n">50</td><td class="n">2</td><td class="n">100</td></tr>
+          <tr><td>The engineer's workspace</td><td class="n">28</td><td class="n">3</td><td class="n">84</td></tr>
+          <tr><td>Sign-off and audit trail</td><td class="n">20</td><td class="n">3</td><td class="n">60</td></tr>
+          <tr><td>Pilot rollout</td><td class="n">10</td><td class="n">1.5</td><td class="n">15</td></tr>
+          <tr class="total"><td>Phase 1</td><td class="n"></td><td class="n"></td><td class="n">≈ 373</td></tr>
+        </tbody>
+        <caption>Six full-time people, three part-time specialists and a labelling vendor</caption>
+      </table>
+    </div>
+    <blockquote class="case-quote">
+      <p>Two and a half months is what the arithmetic gives; four is what the calendar gives, and that gap is where projects of this shape actually live.</p>
+      <cite>From my answer</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="risk-h">
+  <div class="wrap">
+    <p class="label"><b>06</b> Risks</p>
+    <h2 id="risk-h">Each risk has a signal you can watch.</h2>
+    <div class="case-table">
+      <table>
+        <thead><tr><th>Risk</th><th>Early warning</th><th>After mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>The AI isn't good enough on this customer's bridges</td><td>By week 12, ranking on the pilot's own photos doesn't beat a simple baseline</td><td>Moderate. The product still works, it saves less time</td></tr>
+          <tr><td>We can't get into the compliance workflow</td><td>Still no answer on the agency's current system when design starts</td><td>Low to moderate, if the export follows the federal format</td></tr>
+          <tr><td>Photo quality is outside our control</td><td>The quality gate rejects too many photos on the first two bridges</td><td>Moderate. Limited by a capture spec, not removed</td></tr>
+          <tr><td>The two qualified inspectors we need aren't hired yet</td><td>No named candidate when the labelling guide is due</td><td>Moderate. The build goes on, the acceptance test waits</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="decision">The answer ends with four questions I would ask before committing to a plan or a price, and a recommendation to quote a short fixed-price discovery first, then time and materials. We would stand behind the platform and the record it produces. We would not guarantee a detection rate.</p>
+  </div>
+</section>
+
+<section class="case-sec" aria-labelledby="shows-h">
+  <div class="wrap">
+    <p class="label"><b>07</b> What it shows</p>
+    <h2 id="shows-h">How I approach a domain I don't know.</h2>
+    <div class="case-body">
+      <p>I had never worked on bridges, drones or computer vision. AI tools did much of the research reading; I checked every figure the plan rests on against the original document.</p>
+    </div>
+    <ul class="shows">
+      <li>Researching before designing, and changing the thesis when the evidence says so.</li>
+      <li>Saying what the AI can't do, early and in writing.</li>
+      <li>Cutting the first release to the smallest thing that tests the riskiest assumption.</li>
+      <li>Estimating with the reasoning shown, and naming what would move the number.</li>
+    </ul>
+    <div class="case-end">
+      <a class="button primary" href="mailto:dmbulko@gmail.com?subject=Bridge%20inspection%20case%20study">Ask for the full document <span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button ghost" href="../../../en/#projects">All projects</a>
+    </div>
+    <ul class="case-more" aria-label="More case studies">
+      <li><a href="../../rast-rewrite/en/"><small>Case study</small>Rewriting Rast: simpler, not bigger</a></li>
+      <li><a href="../../verify-ui/en/"><small>Write-up</small>"Done" needs evidence: a UI check for AI agents</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="site-links"><a href="../../../en/">Dávid Michal Bulko</a> · <a href="../../../studio/en/">Rast studio</a></p>
+    <p>Dávid Michal Bulko · Company ID (IČO) 30227259</p>
+    <p>Uralská 689/7, 160 00 Prague 6, Czech Republic</p>
+    <p>Registered sole trader in the Czech Republic.</p>
+  </div>
+</footer>
+
+</body>
+</html>
